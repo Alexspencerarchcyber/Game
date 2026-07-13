@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇺🇸 EXIT · ultimate escape</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(145deg, #0b1a2e 0%, #1a2f44 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 1rem;
+            margin: 0;
+        }
+        .game-wrapper { max-width: 1150px; width: 100%; display: flex; flex-direction: column; gap: 0.8rem; }
+        .game-card {
+            background: rgba(255, 248, 235, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 1.5rem 1.5rem 2rem;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.6), 0 0 0 2px #f5e3c4 inset;
+            text-align: center;
+        }
+        .mode-selector { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .mode-btn {
+            background: #2d4b66; color: #f2e3ca; border: none; padding: 0.5rem 1.5rem;
+            border-radius: 60px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+            transition: 0.2s; box-shadow: 0 4px 0 #0f1e2b;
+        }
+        .mode-btn.active { background: #f5c542; color: #1d2c3a; transform: translateY(2px); box-shadow: 0 2px 0 #0f1e2b; }
+        .mode-btn:active { transform: translateY(4px); box-shadow: 0 0px 0 #0f1e2b; }
+        h1 {
+            font-size: 2.2rem; letter-spacing: 2px; font-weight: 700; color: #1d3b5c;
+            text-shadow: 0 4px 0 #c9b08c; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+        }
+        h1 span { background: #1d3b5c; color: #f5e8d0; font-size: 0.9rem; padding: 0.1rem 1rem; border-radius: 60px; text-shadow: none; }
+        .subhead { color: #2f4e6b; font-weight: 500; font-size: 0.95rem; background: #e7d6ba; display: inline-block; padding: 0.1rem 1.4rem; border-radius: 60px; margin-bottom: 1rem; box-shadow: 0 2px 0 #b39874; }
+        .display-panel {
+            background: #1d3347; border-radius: 2.5rem; padding: 1rem 1rem 0.8rem;
+            margin-bottom: 1rem; color: #f2e3ca; box-shadow: inset 0 6px 10px rgba(0,0,0,0.5), 0 6px 0 #0f1e2b;
+        }
+        .player-indicator {
+            display: flex; justify-content: center; gap: 2rem; margin-bottom: 0.3rem;
+            font-weight: 700; font-size: 0.9rem;
+        }
+        .player-indicator .p1 { color: #7ddf7d; }
+        .player-indicator .p2 { color: #f5c542; }
+        .player-indicator .active-turn { background: #2d4b66; padding: 0.1rem 1rem; border-radius: 60px; }
+        .weather-bar {
+            background: #0f1f30; border-radius: 60px; padding: 0.2rem 1rem;
+            margin: 0.2rem 0; font-size: 0.8rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .weather-bar span { display: inline-flex; align-items: center; gap: 4px; }
+        .status {
+            font-size: 0.8rem; font-weight: 500; display: flex; flex-wrap: wrap;
+            justify-content: center; gap: 0.2rem 0.6rem; background: #102433;
+            padding: 0.3rem 0.6rem; border-radius: 60px; margin-bottom: 0.3rem;
+        }
+        .status span { background: #2d4b66; padding: 0.05rem 0.6rem; border-radius: 40px; }
+        .stat-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.8rem;
+            background: #0f1f30; padding: 0.3rem 0.6rem; border-radius: 60px; margin-top: 0.2rem; font-size: 0.75rem;
+        }
+        .stat-tag {
+            display: inline-flex; align-items: center; gap: 3px; background: #1d3347;
+            padding: 0.05rem 0.5rem; border-radius: 30px; border: 1px solid #3d5f7a;
+        }
+        .stat-tag .val {
+            font-weight: 700; padding: 0 0.2rem; border-radius: 10px; min-width: 1.2rem;
+            text-align: center; background: #f5c542; color: #1d2c3a;
+        }
+        .stat-tag .val.high { background: #7ddf7d; }
+        .stat-tag .val.low { background: #f7a07a; }
+        .stat-tag .val.mid { background: #f5d77a; }
+        .stat-tag .val.gold { background: #f5c542; }
+        .story-box {
+            background: #dac9b2; color: #0c1e2d; padding: 0.9rem 0.8rem; border-radius: 2rem;
+            font-size: 1rem; font-weight: 500; min-height: 4.5rem; display: flex;
+            align-items: center; justify-content: center; box-shadow: inset 0 4px 8px rgba(0,0,0,0.2);
+            margin: 0.2rem 0 0.8rem; line-height: 1.4; border: 2px solid #b89f80;
+            white-space: pre-wrap; word-break: break-word;
+        }
+        .choice-area {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.7rem;
+            margin: 1rem 0 0.8rem;
+        }
+        .choice-btn {
+            background: #f7efe2; border: none; border-radius: 60px; padding: 0.5rem 1rem;
+            font-weight: 600; font-size: 0.85rem; color: #1d3b5c;
+            box-shadow: 0 4px 0 #8d755b, 0 4px 12px rgba(0,0,0,0.3);
+            transition: 0.05s linear; cursor: pointer; display: inline-flex;
+            align-items: center; gap: 5px; border: 2px solid #e3cfb5;
+            flex: 1 0 auto; justify-content: center; min-width: 80px;
+        }
+        .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6b5a46; }
+        .choice-btn:disabled { opacity: 0.5; transform: translateY(3px); box-shadow: 0 2px 0 #6b5a46; pointer-events: none; }
+        .choice-btn.special { background: #e8d5b0; border-color: #b8986a; }
+        .choice-btn.danger { background: #e8b0a0; border-color: #b86a5a; }
+        .choice-btn.success { background: #b0d8b0; border-color: #5a9a5a; }
+        .choice-btn.p1-turn { border-left: 4px solid #7ddf7d; }
+        .choice-btn.p2-turn { border-left: 4px solid #f5c542; }
+        .choice-btn.skill-btn { background: #d4c5ae; border-color: #a8987a; }
+        .reset-area {
+            margin-top: 1rem; display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .reset-btn {
+            background: #ccb69b; border: none; padding: 0.5rem 1.4rem;
+            border-radius: 60px; font-weight: 700; font-size: 0.9rem; color: #132433;
+            box-shadow: 0 4px 0 #7b6852; transition: 0.05s linear; cursor: pointer;
+            border: 2px solid #b1977a; letter-spacing: 1px;
+        }
+        .reset-btn:active { transform: translateY(3px); box-shadow: 0 0px 0 #7b6852; }
+        .reset-btn.save-btn { background: #5a8a6a; border-color: #3a6a4a; color: #f2e3ca; box-shadow: 0 4px 0 #2a4a3a; }
+        .reset-btn.load-btn { background: #8a7a5a; border-color: #6a5a3a; color: #f2e3ca; box-shadow: 0 4px 0 #4a3a2a; }
+        .footnote { margin-top: 0.5rem; font-size: 0.75rem; color: #4d3522; opacity: 0.8; }
+        .log-area {
+            background: rgba(13, 28, 43, 0.85); border-radius: 1.5rem; padding: 0.6rem 0.8rem;
+            max-height: 100px; overflow-y: auto; text-align: left; font-size: 0.75rem;
+            color: #d4c5ae; border: 1px solid #4a6a7a; margin-top: 0.4rem;
+        }
+        .log-area::-webkit-scrollbar { width: 4px; }
+        .log-area::-webkit-scrollbar-thumb { background: #5a7a8a; border-radius: 10px; }
+        .log-entry { padding: 0.1rem 0; border-bottom: 1px solid #2a4a5a; }
+        .log-entry .time { color: #8aaa7a; margin-right: 6px; }
+        .log-entry .good { color: #7ddf7d; }
+        .log-entry .bad { color: #f7a07a; }
+        .log-entry .info { color: #7ab8df; }
+        .log-entry .special { color: #d4a0f0; }
+        .log-entry .faction { color: #f5d77a; }
+        @media (max-width: 600px) {
+            .game-card { padding: 1rem 0.6rem; }
+            h1 { font-size: 1.6rem; }
+            .choice-btn { font-size: 0.75rem; padding: 0.4rem 0.7rem; min-width: 60px; }
+            .stat-grid { font-size: 0.65rem; gap: 0.1rem 0.4rem; }
+            .story-box { font-size: 0.9rem; min-height: 3.5rem; }
+            .weather-bar { font-size: 0.7rem; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="game-card">
+        <h1>🗽 EXIT <span>US</span></h1>
+        <div class="subhead">🌍 classes · weather · factions · mini-games · endings</div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" id="modeSingle">👤 Single</button>
+            <button class="mode-btn" id="modeTeam">👥 Team</button>
+            <button class="mode-btn" id="modeCompetitive">🏆 Competitive</button>
+        </div>
+
+        <div class="display-panel">
+            <div class="player-indicator">
+                <span class="p1">👤 P1</span>
+                <span class="active-turn" id="turnDisplay">▶ Your turn</span>
+                <span class="p2">👤 P2</span>
+            </div>
+            <div class="weather-bar" id="weatherBar">
+                <span id="weatherDisplay">🌤️ Clear</span>
+                <span id="seasonDisplay">🍂 Fall</span>
+                <span id="tensionDisplay">😌 Tension: 0%</span>
+            </div>
+            <div class="status">
+                <span id="phaseDisplay">⏳ start</span>
+                <span id="destDisplay">🎯 —</span>
+                <span id="stateDisplay">📍 —</span>
+                <span id="dayDisplay">📅 day 1</span>
+                <span id="visaDisplay">📅 Visa: 15</span>
+                <span id="moneyDisplay">💰 $0</span>
+                <span id="factionDisplay">🏛️ None</span>
+            </div>
+            <div class="stat-grid" id="statGrid">
+                <span class="stat-tag">🗣️ Charm <span class="val" id="charmVal">0</span></span>
+                <span class="stat-tag">🧠 Street <span class="val" id="streetVal">0</span></span>
+                <span class="stat-tag">🧭 Nav <span class="val" id="navVal">0</span></span>
+                <span class="stat-tag">💪 Grit <span class="val" id="gritVal">0</span></span>
+                <span class="stat-tag">⭐ Pts <span class="val gold" id="skillPtsVal">0</span></span>
+            </div>
+            <div class="stat-grid" style="background:#1a2f40; margin-top:0.2rem;">
+                <span class="stat-tag">😇 Rep <span class="val mid" id="repVal">0</span></span>
+                <span class="stat-tag">🚨 Wanted <span class="val low" id="wantedVal">0</span></span>
+                <span class="stat-tag">🧠 Stress <span class="val low" id="stressVal">0</span></span>
+                <span class="stat-tag">🍞 Supplies <span class="val" id="supplyVal">100</span></span>
+                <span class="stat-tag">❤️ Rel <span class="val" id="relVal">0</span></span>
+                <span class="stat-tag">🛂 Passport <span class="val" id="passportVal">❌</span></span>
+                <span class="stat-tag">💼 Job <span class="val" id="jobVal">1</span></span>
+                <span class="stat-tag">🏛️ Faction <span class="val" id="factionRepVal">0</span></span>
+            </div>
+            <div class="story-box" id="storyText">Loading your escape...</div>
+        </div>
+
+        <div class="choice-area" id="choiceContainer"></div>
+
+        <div class="reset-area">
+            <button class="reset-btn" id="resetBtn">⟳ new game</button>
+            <button class="reset-btn" id="resetSkillsBtn">⟲ reset skills (+2)</button>
+            <button class="reset-btn save-btn" id="saveBtn">💾 Save</button>
+            <button class="reset-btn load-btn" id="loadBtn">📂 Load</button>
+            <button class="reset-btn" id="endTurnBtn" style="background:#f5c542;">⏭️ End Turn</button>
+        </div>
+        <div class="footnote">· classes · weather · factions · mini-games · multiple endings ·</div>
+
+        <div class="log-area" id="logArea">
+            <div class="log-entry"><span class="time">▶</span> Welcome to EXIT US. Your journey begins.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        // ===================== MODE =====================
+        let gameMode = 'single';
+        let currentPlayer = 1;
+        let turnLock = false;
+        let competitiveScores = { p1: 0, p2: 0 };
+
+        // ===================== CLASSES =====================
+        const CLASSES = {
+            smuggler: { 
+                name: 'Smuggler', emoji: '🚬', 
+                desc: 'Starts with a contact, +10% border bonus',
+                bonus: { borderBonus: 0.10, startContact: true, startMoney: 20 }
+            },
+            journalist: { 
+                name: 'Journalist', emoji: '📰', 
+                desc: '+2 reputation, better at talking through checkpoints',
+                bonus: { reputation: 2, talkBonus: 0.15, startMoney: 15 }
+            },
+            mechanic: { 
+                name: 'Mechanic', emoji: '🔧', 
+                desc: 'Can fix vehicles, cheaper travel costs',
+                bonus: { travelDiscount: 0.5, startMoney: 30, repairAbility: true }
+            },
+            doctor: { 
+                name: 'Doctor', emoji: '💉', 
+                desc: 'Can heal stress/injuries, +1 charm',
+                bonus: { charm: 1, healCost: 0.5, startMoney: 25 }
+            },
+            student: { 
+                name: 'Student', emoji: '🎓', 
+                desc: 'More skill points, cheaper visa extension',
+                bonus: { skillPoints: 2, visaDiscount: 10, startMoney: 10 }
+            }
+        };
+
+        // ===================== FACTIONS =====================
+        const FACTIONS = {
+            smugglers: { name: 'Smugglers', emoji: '🚬', desc: 'Border crossing bonus, illegal goods' },
+            refugees: { name: 'Refugees', emoji: '🏳️', desc: 'Reputation bonus, community help' },
+            officials: { name: 'Officials', emoji: '👔', desc: 'Lower wanted, legal protections' },
+            activists: { name: 'Activists', emoji: '✊', desc: 'Media attention, protest bonuses' }
+        };
+
+        // ===================== WEATHER =====================
+        const WEATHERS = [
+            { name: 'Clear', emoji: '🌤️', borderMod: 0 },
+            { name: 'Sunny', emoji: '☀️', borderMod: 0.05 },
+            { name: 'Rain', emoji: '🌧️', borderMod: -0.1 },
+            { name: 'Storm', emoji: '⛈️', borderMod: -0.2 },
+            { name: 'Fog', emoji: '🌫️', borderMod: 0.15 },
+            { name: 'Snow', emoji: '❄️', borderMod: -0.15 },
+            { name: 'Windy', emoji: '💨', borderMod: -0.05 }
+        ];
+        const SEASONS = ['🌸 Spring', '☀️ Summer', '🍂 Fall', '❄️ Winter'];
+
+        // ===================== GAME STATE =====================
+        function createBaseState() {
+            return {
+                phase: 'start',
+                gameOver: false,
+                escapeSuccess: false,
+                day: 1,
+                money: 25,
+                supplies: 100,
+                stress: 0,
+                wanted: 0,
+                reputation: 0,
+                relationship: 0,
+                hasPassport: false,
+
+                destination: null,
+                currentState: null,
+                visitedCities: [],
+                inventory: [],
+                inventoryQuality: {},
+
+                charm: 0,
+                streetwise: 0,
+                navigation: 0,
+                grit: 0,
+                skillPoints: 4,
+
+                contacts: [],
+                npcFavors: {},
+                activeNPC: null,
+
+                eventTriggered: false,
+                eventOutcome: null,
+                attempts: 0,
+                borderAttempts: 0,
+                scenarioStage: 0,
+                visaDeadline: 15,
+                visaExtended: false,
+                injuries: [],
+                burnedContacts: [],
+                endingsUnlocked: [],
+                actCompleted: { prep: false, travel: false, border: false },
+                jobLevel: 1,
+                stressReductionUsed: 0,
+                
+                hasTicket: false,
+                hasPhone: false,
+                hasCash: false,
+                hasMap: false,
+                hasBackpack: false,
+                hasDisguise: false,
+                hasCompass: false,
+
+                // New features
+                characterClass: null,
+                faction: null,
+                factionRep: 0,
+                weather: 0,
+                season: 0,
+                tension: 0,
+                dayNight: 'day',
+                miniGameActive: false,
+                saveSlot: null,
+                ending: null,
+                competitiveScore: 0,
+                
+                // Item quality
+                itemQuality: {},
+                // Faction quests
+                factionQuests: [],
+                // Timed events
+                timedEvents: [],
+                // Injuries
+                injuriesList: []
+            };
+        }
+
+        let G = createBaseState();
+        let G1 = null;
+        let G2 = null;
+        let teamGameActive = false;
+
+        // ===================== DOM REFS =====================
+        const $ = id => document.getElementById(id);
+        const phaseDisplay = $('phaseDisplay');
+        const destDisplay = $('destDisplay');
+        const stateDisplay = $('stateDisplay');
+        const dayDisplay = $('dayDisplay');
+        const visaDisplay = $('visaDisplay');
+        const moneyDisplay = $('moneyDisplay');
+        const storyEl = $('storyText');
+        const choiceContainer = $('choiceContainer');
+        const logArea = $('logArea');
+        const weatherDisplay = $('weatherDisplay');
+        const seasonDisplay = $('seasonDisplay');
+        const tensionDisplay = $('tensionDisplay');
+        const factionDisplay = $('factionDisplay');
+        const factionRepVal = $('factionRepVal');
+        const charmVal = $('charmVal');
+        const streetVal = $('streetVal');
+        const navVal = $('navVal');
+        const gritVal = $('gritVal');
+        const skillPtsVal = $('skillPtsVal');
+        const repVal = $('repVal');
+        const wantedVal = $('wantedVal');
+        const stressVal = $('stressVal');
+        const supplyVal = $('supplyVal');
+        const relVal = $('relVal');
+        const passportVal = $('passportVal');
+        const jobVal = $('jobVal');
+        const resetBtn = $('resetBtn');
+        const resetSkillsBtn = $('resetSkillsBtn');
+        const endTurnBtn = $('endTurnBtn');
+        const saveBtn = $('saveBtn');
+        const loadBtn = $('loadBtn');
+        const modeSingle = $('modeSingle');
+        const modeTeam = $('modeTeam');
+        const modeCompetitive = $('modeCompetitive');
+        const turnDisplay = $('turnDisplay');
+
+        // ===================== HELPERS =====================
+        function getState() {
+            if ((gameMode === 'team' || gameMode === 'competitive') && teamGameActive) {
+                return currentPlayer === 1 ? G1 : G2;
+            }
+            return G;
+        }
+
+        function setState(newState) {
+            if ((gameMode === 'team' || gameMode === 'competitive') && teamGameActive) {
+                if (currentPlayer === 1) G1 = newState;
+                else G2 = newState;
+            } else {
+                G = newState;
+            }
+        }
+
+        function updateUI() {
+            const state = getState();
+            const stateNames = { texas:'Texas', newyork:'New York', california:'California', florida:'Florida' };
+            const destNames = { canada:'🇨🇦 Canada', mexico:'🇲🇽 Mexico', europe:'🇪🇺 Europe', asia:'🌏 Asia' };
+            stateDisplay.textContent = `📍 ${state.currentState ? stateNames[state.currentState] || '—' : '—'}`;
+            destDisplay.textContent = `🎯 ${state.destination ? destNames[state.destination] || '—' : '—'}`;
+            dayDisplay.textContent = `📅 day ${state.day}`;
+            visaDisplay.textContent = `📅 Visa: ${Math.max(0, state.visaDeadline - state.day)}`;
+            moneyDisplay.textContent = `💰 $${state.money}`;
+            phaseDisplay.textContent = `⏳ ${state.phase.replace(/_/g,' ')}`;
+            
+            const weather = WEATHERS[state.weather % WEATHERS.length];
+            weatherDisplay.textContent = `${weather.emoji} ${weather.name}`;
+            seasonDisplay.textContent = SEASONS[state.season % SEASONS.length];
+            tensionDisplay.textContent = `😌 Tension: ${Math.round(state.tension * 100)}%`;
+            
+            const factionName = state.faction ? FACTIONS[state.faction]?.name || 'None' : 'None';
+            factionDisplay.textContent = `🏛️ ${factionName}`;
+            factionRepVal.textContent = state.factionRep;
+            factionRepVal.className = 'val ' + (state.factionRep > 5 ? 'high' : state.factionRep < -3 ? 'low' : 'mid');
+
+            charmVal.textContent = state.charm;
+            streetVal.textContent = state.streetwise;
+            navVal.textContent = state.navigation;
+            gritVal.textContent = state.grit;
+            skillPtsVal.textContent = state.skillPoints;
+            repVal.textContent = state.reputation;
+            repVal.className = 'val ' + (state.reputation > 5 ? 'high' : state.reputation < -5 ? 'low' : 'mid');
+            wantedVal.textContent = state.wanted;
+            wantedVal.className = 'val ' + (state.wanted > 5 ? 'low' : state.wanted > 2 ? 'mid' : 'high');
+            stressVal.textContent = state.stress;
+            stressVal.className = 'val ' + (state.stress > 7 ? 'low' : state.stress > 3 ? 'mid' : 'high');
+            supplyVal.textContent = state.supplies;
+            supplyVal.className = 'val ' + (state.supplies < 30 ? 'low' : state.supplies < 60 ? 'mid' : 'high');
+            relVal.textContent = state.relationship;
+            relVal.className = 'val ' + (state.relationship > 5 ? 'high' : state.relationship < -5 ? 'low' : 'mid');
+            passportVal.textContent = state.hasPassport ? '✅' : '❌';
+            passportVal.className = 'val ' + (state.hasPassport ? 'high' : 'low');
+            jobVal.textContent = state.jobLevel || 1;
+            jobVal.className = 'val ' + ((state.jobLevel || 1) >= 5 ? 'high' : 'mid');
+
+            if (gameMode === 'competitive') {
+                turnDisplay.textContent = `🏆 P1: ${competitiveScores.p1} | P2: ${competitiveScores.p2} | ${currentPlayer === 1 ? 'P1' : 'P2'}'s Turn`;
+            } else if (gameMode === 'team' && teamGameActive) {
+                turnDisplay.textContent = `▶ Player ${currentPlayer}'s Turn`;
+                turnDisplay.style.color = currentPlayer === 1 ? '#7ddf7d' : '#f5c542';
+            } else {
+                turnDisplay.textContent = '▶ Single Player';
+                turnDisplay.style.color = '#7ab8df';
+            }
+            
+            const showEndTurn = (gameMode === 'team' || gameMode === 'competitive') && teamGameActive && !state.gameOver;
+            endTurnBtn.style.display = showEndTurn ? 'inline-block' : 'none';
+        }
+
+        function setStory(text) { storyEl.textContent = text; }
+
+        function addLog(text, type = 'info') {
+            const state = getState();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const time = `[day ${state.day}]`;
+            let playerTag = '';
+            if ((gameMode === 'team' || gameMode === 'competitive') && teamGameActive) {
+                playerTag = currentPlayer === 1 ? ' [P1]' : ' [P2]';
+            }
+            const cls = type === 'good' ? 'good' : type === 'bad' ? 'bad' : type === 'special' ? 'special' : type === 'faction' ? 'faction' : 'info';
+            entry.innerHTML = `<span class="time">${time}</span><span class="${cls}">${playerTag} ${text}</span>`;
+            logArea.appendChild(entry);
+            logArea.scrollTop = logArea.scrollHeight;
+            if (logArea.children.length > 50) logArea.removeChild(logArea.firstChild);
+        }
+
+        function modifyStat(stat, amount) {
+            const state = getState();
+            if (stat === 'money') state.money = Math.max(0, state.money + amount);
+            else if (stat === 'supplies') state.supplies = Math.max(0, Math.min(150, state.supplies + amount));
+            else if (stat === 'stress') state.stress = Math.max(0, Math.min(20, state.stress + amount));
+            else if (stat === 'wanted') state.wanted = Math.max(0, Math.min(20, state.wanted + amount));
+            else if (stat === 'reputation') state.reputation = Math.max(-20, Math.min(20, state.reputation + amount));
+            else if (stat === 'relationship') state.relationship = Math.max(-10, Math.min(10, state.relationship + amount));
+            else if (stat === 'charm') state.charm = Math.max(0, state.charm + amount);
+            else if (stat === 'streetwise') state.streetwise = Math.max(0, state.streetwise + amount);
+            else if (stat === 'navigation') state.navigation = Math.max(0, state.navigation + amount);
+            else if (stat === 'grit') state.grit = Math.max(0, state.grit + amount);
+            else if (stat === 'skillPoints') state.skillPoints = Math.max(0, state.skillPoints + amount);
+            else if (stat === 'hasPassport') state.hasPassport = true;
+            else if (stat === 'hasTicket') state.hasTicket = true;
+            else if (stat === 'hasPhone') state.hasPhone = true;
+            else if (stat === 'hasCash') state.hasCash = true;
+            else if (stat === 'hasMap') state.hasMap = true;
+            else if (stat === 'hasBackpack') state.hasBackpack = true;
+            else if (stat === 'hasDisguise') state.hasDisguise = true;
+            else if (stat === 'hasCompass') state.hasCompass = true;
+            else if (stat === 'factionRep') state.factionRep = Math.max(-10, Math.min(10, state.factionRep + amount));
+            else if (stat === 'tension') state.tension = Math.max(0, Math.min(1, state.tension + amount));
+            setState(state);
+            updateUI();
+        }
+
+        function advanceDay(n = 1) {
+            const state = getState();
+            state.day += n;
+            state.supplies = Math.max(0, state.supplies - n * 2);
+            state.stress = Math.min(20, state.stress + n * 0.5);
+            state.tension = Math.min(1, state.tension + n * 0.02);
+            
+            // Update weather and season
+            state.weather = (state.weather + 1) % WEATHERS.length;
+            if (state.day % 7 === 0) state.season = (state.season + 1) % SEASONS.length;
+            
+            // Day/night cycle
+            state.dayNight = (state.day % 2 === 0) ? 'night' : 'day';
+            
+            if (state.supplies === 0) addLog('You ran out of supplies!', 'bad');
+            
+            if (state.day > state.visaDeadline && !state.visaExtended) {
+                const penalty = Math.floor((state.day - state.visaDeadline) / 2) + 1;
+                state.wanted = Math.min(20, state.wanted + penalty);
+                addLog(`⚠️ Visa expired! Wanted +${penalty}`, 'bad');
+                if (state.wanted >= 20) {
+                    addLog('💀 You have been captured! Game Over.', 'bad');
+                    state.gameOver = true;
+                    state.phase = 'gameover';
+                    setState(state);
+                    renderGameOver('captured');
+                    return;
+                }
+            }
+            
+            // Random timed events
+            if (Math.random() < 0.1) {
+                triggerTimedEvent(state);
+            }
+            
+            setState(state);
+            updateUI();
+        }
+
+        function triggerTimedEvent(state) {
+            const events = [
+                { text: '🚨 Random inspection! Wanted +1', bad: true, effect: () => modifyStat('wanted', 1) },
+                { text: '🎉 Holiday amnesty! Wanted -2', bad: false, effect: () => modifyStat('wanted', -2) },
+                { text: '📰 Local news covers escapees! Tension +10%', bad: true, effect: () => modifyStat('tension', 0.1) },
+                { text: '🤝 Community rally! Reputation +2', bad: false, effect: () => modifyStat('reputation', 2) },
+            ];
+            const evt = events[Math.floor(Math.random() * events.length)];
+            addLog(evt.text, evt.bad ? 'bad' : 'good');
+            evt.effect();
+        }
+
+        function renderChoices(choices) {
+            choiceContainer.innerHTML = '';
+            if (!choices || choices.length === 0) {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.disabled = true;
+                btn.textContent = '⏳ ...';
+                choiceContainer.appendChild(btn);
+                return;
+            }
+            const state = getState();
+            for (let c of choices) {
+                const btn = document.createElement('button');
+                const isTeam = gameMode === 'team' || gameMode === 'competitive';
+                btn.className = 'choice-btn' + (c.special ? ' special' : '') + (c.danger ? ' danger' : '') + (c.success ? ' success' : '') + (c.skill ? ' skill-btn' : '');
+                if (isTeam && teamGameActive) {
+                    btn.classList.add(currentPlayer === 1 ? 'p1-turn' : 'p2-turn');
+                }
+                btn.textContent = c.label;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (state.gameOver) return;
+                    if (isTeam && teamGameActive && turnLock) return;
+                    if (isTeam && teamGameActive) turnLock = true;
+                    c.action();
+                    if (isTeam && teamGameActive) {
+                        setTimeout(() => { turnLock = false; }, 300);
+                    }
+                });
+                choiceContainer.appendChild(btn);
+            }
+        }
+
+        function renderGameOver(reason = 'unknown') {
+            const state = getState();
+            state.gameOver = true;
+            state.phase = 'gameover';
+            setState(state);
+            
+            // Determine ending
+            let ending = 'failed';
+            if (state.escapeSuccess) {
+                const score = state.money + state.supplies + (state.reputation * 2) + (state.relationship * 3) - (state.wanted * 5) - (state.stress * 2);
+                if (score > 80) ending = 'legendary';
+                else if (score > 50) ending = 'great';
+                else if (score > 20) ending = 'good';
+                else ending = 'ok';
+            } else if (reason === 'captured') {
+                ending = 'captured';
+            }
+            state.ending = ending;
+            setState(state);
+            
+            const messages = {
+                captured: '❌ You were captured by authorities. Game Over.',
+                failed: '❌ Your escape attempt failed. Game Over.',
+                died: '💀 You didn\'t survive. Game Over.',
+                legendary: '🌟 LEGENDARY ESCAPE! You escaped with style!',
+                great: '✨ Great escape! You made it out!',
+                good: '✅ You escaped, but it was a close call.',
+                ok: '🫤 You escaped, but barely.'
+            };
+            
+            const endingMessages = {
+                captured: 'You were captured and deported back to the US.',
+                failed: 'Your journey ended in failure.',
+                legendary: 'You started a new life abroad and became a legend!',
+                great: 'You built a new life in a foreign land.',
+                good: 'You live in hiding, always looking over your shoulder.',
+                ok: 'You survived, but life is hard in your new country.'
+            };
+            
+            setStory(`${messages[ending] || messages.failed}\n\n${endingMessages[ending] || ''}`);
+            
+            // Update competitive score
+            if (gameMode === 'competitive' && state.escapeSuccess) {
+                const score = state.money + state.supplies + (state.reputation * 2) + (state.relationship * 3) + (state.charm + state.streetwise + state.navigation + state.grit) * 2;
+                if (currentPlayer === 1) competitiveScores.p1 = Math.max(competitiveScores.p1, score);
+                else competitiveScores.p2 = Math.max(competitiveScores.p2, score);
+                addLog(`🏆 ${currentPlayer === 1 ? 'P1' : 'P2'} score: ${score}`, 'special');
+            }
+            
+            renderChoices([
+                { label: '🔄 Play again', action: resetGame },
+                { label: '📊 Show achievements', action: () => showAchievements() }
+            ]);
+            updateUI();
+        }
+
+        // ===================== SAVE/LOAD =====================
+        function saveGame() {
+            const state = getState();
+            try {
+                const saveData = JSON.stringify(state);
+                localStorage.setItem('exitUS_save', saveData);
+                addLog('💾 Game saved successfully!', 'good');
+            } catch (e) {
+                addLog('❌ Failed to save game.', 'bad');
+            }
+        }
+
+        function loadGame() {
+            try {
+                const saveData = localStorage.getItem('exitUS_save');
+                if (!saveData) {
+                    addLog('No save found.', 'info');
+                    return;
+                }
+                const loadedState = JSON.parse(saveData);
+                // Validate loaded state
+                if (loadedState && loadedState.day) {
+                    setState(loadedState);
+                    addLog('📂 Game loaded successfully!', 'good');
+                    updateUI();
+                    refreshCurrentScreen();
+                } else {
+                    addLog('❌ Invalid save data.', 'bad');
+                }
+            } catch (e) {
+                addLog('❌ Failed to load game.', 'bad');
+            }
+        }
+
+        // ===================== MINI-GAMES =====================
+        function startMiniGame(type, callback) {
+            const state = getState();
+            state.miniGameActive = true;
+            setState(state);
+            
+            const minigames = {
+                'dialogue': {
+                    title: '💬 Dialogue with Guard',
+                    desc: 'Choose the right words to pass the checkpoint.',
+                    choices: [
+                        { label: '🗣️ "I\'m a journalist" (Charm)', skill: 'charm', difficulty: 0.6 },
+                        { label: '👔 "Official business" (Reputation)', skill: 'reputation', difficulty: 0.5 },
+                        { label: '🤝 "I have connections" (Streetwise)', skill: 'streetwise', difficulty: 0.7 },
+                        { label: '💰 "Here\'s a tip" (Money)', skill: 'money', difficulty: 0.4 }
+                    ]
+                },
+                'inspection': {
+                    title: '🔍 Item Inspection',
+                    desc: 'The guard is checking your belongings. What do you show?',
+                    choices: [
+                        { label: '📄 Show passport', skill: 'hasPassport', difficulty: 0.3 },
+                        { label: '🎫 Show ticket', skill: 'hasTicket', difficulty: 0.4 },
+                        { label: '📱 Show phone (distract)', skill: 'hasPhone', difficulty: 0.5 },
+                        { label: '🎭 Use disguise', skill: 'hasDisguise', difficulty: 0.6 }
+                    ]
+                },
+                'quicktime': {
+                    title: '⚡ Quick-Time Event!',
+                    desc: 'React quickly to avoid suspicion!',
+                    choices: [
+                        { label: '👀 Act natural (Charm)', skill: 'charm', difficulty: 0.5 },
+                        { label: '🏃 Run for it (Grit)', skill: 'grit', difficulty: 0.7 },
+                        { label: '🧠 Outsmart them (Streetwise)', skill: 'streetwise', difficulty: 0.6 },
+                        { label: '🗺️ Find a way out (Navigation)', skill: 'navigation', difficulty: 0.5 }
+                    ]
+                }
+            };
+            
+            const game = minigames[type];
+            if (!game) {
+                addLog('Mini-game not found.', 'bad');
+                callback(false);
+                return;
+            }
+            
+            setStory(`🎮 ${game.title}\n${game.desc}`);
+            renderChoices(game.choices.map(c => ({
+                label: c.label,
+                action: () => {
+                    let success = false;
+                    let chance = 0.3;
+                    
+                    if (c.skill === 'charm') chance = 0.4 + state.charm * 0.05;
+                    else if (c.skill === 'streetwise') chance = 0.4 + state.streetwise * 0.05;
+                    else if (c.skill === 'grit') chance = 0.4 + state.grit * 0.05;
+                    else if (c.skill === 'navigation') chance = 0.4 + state.navigation * 0.05;
+                    else if (c.skill === 'reputation') chance = 0.5 + state.reputation * 0.02;
+                    else if (c.skill === 'money') chance = 0.3 + state.money * 0.003;
+                    else if (c.skill === 'hasPassport') chance = state.hasPassport ? 0.7 : 0.1;
+                    else if (c.skill === 'hasTicket') chance = state.hasTicket ? 0.6 : 0.1;
+                    else if (c.skill === 'hasPhone') chance = state.hasPhone ? 0.5 : 0.1;
+                    else if (c.skill === 'hasDisguise') chance = state.hasDisguise ? 0.65 : 0.1;
+                    
+                    chance = Math.min(Math.max(chance, 0.05), 0.95);
+                    success = Math.random() < chance;
+                    
+                    state.miniGameActive = false;
+                    setState(state);
+                    
+                    if (success) {
+                        addLog(`✅ Mini-game passed! (${Math.round(chance*100)}%)`, 'good');
+                        modifyStat('reputation', 1);
+                        callback(true);
+                    } else {
+                        addLog(`❌ Mini-game failed. (${Math.round(chance*100)}%)`, 'bad');
+                        modifyStat('stress', 3);
+                        modifyStat('wanted', 1);
+                        callback(false);
+                    }
+                }
+            })));
+            updateUI();
+        }
+
+        // ===================== FACTION SYSTEM =====================
+        function joinFaction(factionId) {
+            const state = getState();
+            if (state.faction) {
+                addLog(`You're already in the ${FACTIONS[state.faction].name} faction.`, 'info');
+                return;
+            }
+            if (state.reputation < 0) {
+                addLog('Your reputation is too low to join a faction.', 'bad');
+                return;
+            }
+            state.faction = factionId;
+            state.factionRep = 2;
+            setState(state);
+            addLog(`🏛️ You joined the ${FACTIONS[factionId].name}!`, 'faction');
+            refreshCurrentScreen();
+        }
+
+        function getFactionBonus(state) {
+            if (!state.faction) return 0;
+            const bonuses = {
+                smugglers: state.factionRep * 0.02,
+                refugees: state.factionRep * 0.015,
+                officials: state.factionRep * 0.01,
+                activists: state.factionRep * 0.015
+            };
+            return bonuses[state.faction] || 0;
+        }
+
+        // ===================== SKILL ALLOCATION =====================
+        function showSkillAllocation() {
+            const state = getState();
+            state.phase = 'skill_alloc';
+            setState(state);
+            setStory(`⭐ Allocate your ${state.skillPoints} skill points. Each point gives +1 to a skill.`);
+            renderChoices([
+                { label: `🗣️ Charm (${state.charm}) +1`, skill: true, action: () => {
+                    const s = getState();
+                    if (s.skillPoints > 0) { s.skillPoints--; s.charm++; setState(s); addLog('+1 Charm', 'good'); showSkillAllocation(); }
+                    else { addLog('No skill points left!', 'bad'); }
+                }},
+                { label: `🧠 Streetwise (${state.streetwise}) +1`, skill: true, action: () => {
+                    const s = getState();
+                    if (s.skillPoints > 0) { s.skillPoints--; s.streetwise++; setState(s); addLog('+1 Streetwise', 'good'); showSkillAllocation(); }
+                    else { addLog('No skill points left!', 'bad'); }
+                }},
+                { label: `🧭 Navigation (${state.navigation}) +1`, skill: true, action: () => {
+                    const s = getState();
+                    if (s.skillPoints > 0) { s.skillPoints--; s.navigation++; setState(s); addLog('+1 Navigation', 'good'); showSkillAllocation(); }
+                    else { addLog('No skill points left!', 'bad'); }
+                }},
+                { label: `💪 Grit (${state.grit}) +1`, skill: true, action: () => {
+                    const s = getState();
+                    if (s.skillPoints > 0) { s.skillPoints--; s.grit++; setState(s); addLog('+1 Grit', 'good'); showSkillAllocation(); }
+                    else { addLog('No skill points left!', 'bad'); }
+                }},
+                { label: '✅ Done', action: () => {
+                    const s = getState();
+                    if (s.skillPoints > 0) {
+                        setStory(`You still have ${s.skillPoints} points left. Allocate them!`);
+                        return;
+                    }
+                    addLog('Skills allocated.', 'info');
+                    s.phase = 'dest_select';
+                    setState(s);
+                    selectDestination();
+                }},
+            ]);
+            updateUI();
+        }
+
+        // ===================== ACTIONS =====================
+        function reduceStress() {
+            const state = getState();
+            const cost = state.characterClass === 'doctor' ? 5 : 10;
+            if (state.money < cost) { addLog(`Need $${cost} to reduce stress.`, 'bad'); return; }
+            modifyStat('money', -cost);
+            modifyStat('stress', -5);
+            addLog('🧘 You reduced stress by 5!', 'good');
+            refreshCurrentScreen();
+        }
+
+        function lowerWanted() {
+            const state = getState();
+            const cost = state.faction === 'officials' ? 15 : 20;
+            if (state.money < cost) { addLog(`Need $${cost} to lower wanted level.`, 'bad'); return; }
+            if (state.wanted <= 0) { addLog('You already have no wanted level!', 'info'); return; }
+            const reduction = Math.min(3, state.wanted);
+            modifyStat('money', -cost);
+            modifyStat('wanted', -reduction);
+            addLog(`🕊️ Lowered wanted level by ${reduction}!`, 'good');
+            refreshCurrentScreen();
+        }
+
+        function getBetterJob() {
+            const state = getState();
+            const cost = 20 + state.jobLevel * 10;
+            if (state.money < cost) { addLog(`Need $${cost} to upgrade your job.`, 'bad'); return; }
+            if (state.jobLevel >= 5) { addLog('You already have the best job!', 'info'); return; }
+            modifyStat('money', -cost);
+            state.jobLevel = (state.jobLevel || 1) + 1;
+            const bonus = 10 + state.jobLevel * 5;
+            modifyStat('money', bonus);
+            addLog(`💼 Job upgraded to level ${state.jobLevel}! +$${bonus} bonus.`, 'good');
+            setState(state);
+            refreshCurrentScreen();
+        }
+
+        function getPassport() {
+            const state = getState();
+            if (state.hasPassport) { addLog('You already have a passport!', 'info'); return; }
+            const cost = state.faction === 'officials' ? 35 : 50;
+            if (state.money < cost) { addLog(`Need $${cost} to get a passport.`, 'bad'); return; }
+            if (state.wanted > 5) { addLog('Wanted level too high to get a passport.', 'bad'); return; }
+            modifyStat('money', -cost);
+            modifyStat('hasPassport', 1);
+            addLog('🛂 You obtained a passport!', 'special');
+            refreshCurrentScreen();
+        }
+
+        function getTicket() {
+            const state = getState();
+            if (state.hasTicket) { addLog('You already have a ticket!', 'info'); return; }
+            if (state.money < 30) { addLog('Need $30 to buy a ticket.', 'bad'); return; }
+            modifyStat('money', -30);
+            modifyStat('hasTicket', 1);
+            addLog('🎫 You bought a travel ticket!', 'good');
+            refreshCurrentScreen();
+        }
+
+        function getPhone() {
+            const state = getState();
+            if (state.hasPhone) { addLog('You already have a phone!', 'info'); return; }
+            if (state.money < 20) { addLog('Need $20 to buy a phone.', 'bad'); return; }
+            modifyStat('money', -20);
+            modifyStat('hasPhone', 1);
+            addLog('📱 You got a phone!', 'good');
+            refreshCurrentScreen();
+        }
+
+        function getDisguise() {
+            const state = getState();
+            if (state.hasDisguise) { addLog('You already have a disguise!', 'info'); return; }
+            if (state.money < 40) { addLog('Need $40 for a disguise.', 'bad'); return; }
+            modifyStat('money', -40);
+            modifyStat('hasDisguise', 1);
+            addLog('🎭 You got a disguise!', 'good');
+            refreshCurrentScreen();
+        }
+
+        function extendVisa() {
+            const state = getState();
+            if (state.visaExtended) { addLog('Visa already extended.', 'info'); return; }
+            const cost = state.characterClass === 'student' ? 20 : 30;
+            if (state.money < cost) { addLog(`Need $${cost} to extend visa.`, 'bad'); return; }
+            if (state.wanted > 3) { addLog('Wanted level too high to extend visa.', 'bad'); return; }
+            modifyStat('money', -cost);
+            state.visaExtended = true;
+            state.visaDeadline += 10;
+            setState(state);
+            addLog('📅 Visa extended by 10 days!', 'good');
+            refreshCurrentScreen();
+        }
+
+        function restAndHeal() {
+            const state = getState();
+            const cost = state.characterClass === 'doctor' ? 10 : 15;
+            if (state.money < cost) { addLog(`Need $${cost} to rest and heal.`, 'bad'); return; }
+            modifyStat('money', -cost);
+            modifyStat('stress', -8);
+            modifyStat('supplies', 10);
+            addLog('🛏️ You rested. Stress -8, Supplies +10', 'good');
+            advanceDay(1);
+            refreshCurrentScreen();
+        }
+
+        function findContact() {
+            const state = getState();
+            if (state.money < 15) { addLog('Need $15 to network.', 'bad'); return; }
+            modifyStat('money', -15);
+            const npcs = ['Smuggler','Fixer','Driver','Pilot','Lawyer','Informer','Forger'];
+            const npc = npcs[Math.floor(Math.random() * npcs.length)];
+            if (!state.contacts.includes(npc) && !state.burnedContacts.includes(npc)) {
+                state.contacts.push(npc);
+                state.npcFavors[npc] = 2;
+                setState(state);
+                addLog(`🤝 You met ${npc}!`, 'good');
+                if (Math.random() > 0.5) {
+                    state.activeNPC = npc;
+                    setState(state);
+                    modifyStat('relationship', 2);
+                    addLog(`💕 You formed a bond with ${npc}.`, 'special');
+                }
+            } else {
+                addLog('No new contacts found.', 'info');
+            }
+            advanceDay(1);
+            refreshCurrentScreen();
+        }
+
+        function strengthenRelationship() {
+            const state = getState();
+            if (state.money < 10) { addLog('Need $10 to spend time with your contact.', 'bad'); return; }
+            if (!state.activeNPC || !state.contacts.includes(state.activeNPC) || state.burnedContacts.includes(state.activeNPC)) {
+                addLog('You need an active contact.', 'bad');
+                return;
+            }
+            modifyStat('money', -10);
+            modifyStat('relationship', 3);
+            state.npcFavors[state.activeNPC] = (state.npcFavors[state.activeNPC] || 0) + 1;
+            setState(state);
+            addLog(`💕 Strengthened bond with ${state.activeNPC}.`, 'good');
+            advanceDay(1);
+            refreshCurrentScreen();
+        }
+
+        function refreshCurrentScreen() {
+            const state = getState();
+            if (state.gameOver) return;
+            if (state.phase === 'act1_prep') act1_prep_continue();
+            else if (state.phase === 'act2_travel') act2_travel_loop();
+            else if (state.phase === 'act3_border') borderScenario();
+            else if (state.phase === 'skill_alloc') showSkillAllocation();
+            else if (state.phase === 'dest_select') selectDestination();
+            else if (state.phase === 'class_select') selectClass();
+            else if (state.phase === 'faction_select') selectFaction();
+            else selectDestination();
+        }
+
+        // ===================== CLASS SELECTION =====================
+        function selectClass() {
+            const state = getState();
+            state.phase = 'class_select';
+            setState(state);
+            setStory('🎭 Choose your character class. Each has unique abilities.');
+            renderChoices(Object.entries(CLASSES).map(([id, cls]) => ({
+                label: `${cls.emoji} ${cls.name}: ${cls.desc}`,
+                action: () => {
+                    const s = getState();
+                    s.characterClass = id;
+                    // Apply class bonuses
+                    const bonus = cls.bonus;
+                    if (bonus.charm) modifyStat('charm', bonus.charm);
+                    if (bonus.reputation) modifyStat('reputation', bonus.reputation);
+                    if (bonus.skillPoints) modifyStat('skillPoints', bonus.skillPoints);
+                    if (bonus.startMoney) modifyStat('money', bonus.startMoney - 25);
+                    if (bonus.startContact) {
+                        s.contacts.push('Smuggler Contact');
+                        s.npcFavors['Smuggler Contact'] = 2;
+                        setState(s);
+                    }
+                    s.skillPoints += bonus.skillPoints || 0;
+                    setState(s);
+                    addLog(`🎭 Chose ${cls.name}!`, 'special');
+                    showSkillAllocation();
+                }
+            })));
+            updateUI();
+        }
+
+        // ===================== FACTION SELECTION =====================
+        function selectFaction() {
+            const state = getState();
+            if (state.faction) {
+                addLog(`You're already in a faction.`, 'info');
+                refreshCurrentScreen();
+                return;
+            }
+            state.phase = 'faction_select';
+            setState(state);
+            setStory('🏛️ Choose a faction to join. Each offers different benefits.');
+            renderChoices(Object.entries(FACTIONS).map(([id, fac]) => ({
+                label: `${fac.emoji} ${fac.name}: ${fac.desc}`,
+                action: () => { joinFaction(id); }
+            })));
+            updateUI();
+        }
+
+        // ===================== DESTINATION SELECTION =====================
+        function selectDestination() {
+            const state = getState();
+            state.phase = 'dest_select';
+            setState(state);
+            setStory('🎯 Choose your destination. Each has different requirements and rewards.');
+            renderChoices([
+                { label: '🇨🇦 Canada (Easy, low reward)', action: () => {
+                    const s = getState();
+                    s.destination = 'canada';
+                    s.visaDeadline = 20;
+                    setState(s);
+                    addLog('Destination: Canada. Requires: Passport, $30.', 'info');
+                    act1_preparation();
+                }},
+                { label: '🇲🇽 Mexico (Medium, medium reward)', action: () => {
+                    const s = getState();
+                    s.destination = 'mexico';
+                    s.visaDeadline = 15;
+                    setState(s);
+                    addLog('Destination: Mexico. Requires: Cash, Contact, $50.', 'info');
+                    act1_preparation();
+                }},
+                { label: '🇪🇺 Europe (Hard, high reward)', action: () => {
+                    const s = getState();
+                    s.destination = 'europe';
+                    s.visaDeadline = 12;
+                    setState(s);
+                    addLog('Destination: Europe. Requires: Ticket, Passport, Contact, $80.', 'info');
+                    act1_preparation();
+                }},
+                { label: '🌏 Asia (Very hard, highest reward)', action: () => {
+                    const s = getState();
+                    s.destination = 'asia';
+                    s.visaDeadline = 10;
+                    setState(s);
+                    addLog('Destination: Asia. Requires: Ticket, Passport, Phone, Contact, $120.', 'info');
+                    act1_preparation();
+                }},
+            ]);
+            updateUI();
+        }
+
+        // ===================== ACT 1: PREPARATION =====================
+        function act1_preparation() {
+            const state = getState();
+            state.phase = 'act1_prep';
+            setState(state);
+            setStory(`🏠 PREPARATION. Destination: ${state.destination || 'not set'}. You have $${state.money} and ${state.skillPoints} skill points.`);
+            renderChoices([
+                { label: '📖 Refugee (Grit+1, Street+1, Rep+2)', action: () => {
+                    modifyStat('grit', 1); modifyStat('streetwise', 1); modifyStat('reputation', 2);
+                    addLog('Refugee: Grit +1, Streetwise +1, Rep +2.', 'good');
+                    act1_prep_continue();
+                }},
+                { label: '📖 Adventurer (Nav+2, Charm+1, +$10)', action: () => {
+                    modifyStat('navigation', 2); modifyStat('charm', 1); modifyStat('money', 10);
+                    addLog('Adventurer: Nav +2, Charm +1, +$10.', 'good');
+                    act1_prep_continue();
+                }},
+                { label: '📖 Ex-Convict (Street+2, Grit+1, Wanted+2)', action: () => {
+                    modifyStat('streetwise', 2); modifyStat('grit', 1); modifyStat('wanted', 2);
+                    addLog('Ex-Convict: Streetwise +2, Grit +1, Wanted +2.', 'bad');
+                    act1_prep_continue();
+                }},
+                { label: '📖 Diplomat (Charm+2, Rep+3, +$15)', action: () => {
+                    modifyStat('charm', 2); modifyStat('reputation', 3); modifyStat('money', 15);
+                    addLog('Diplomat: Charm +2, Rep +3, +$15.', 'good');
+                    act1_prep_continue();
+                }},
+                { label: '🏛️ Join a faction', action: selectFaction },
+                { label: '⭐ Allocate skill points', action: showSkillAllocation },
+            ]);
+            updateUI();
+        }
+
+        function act1_prep_continue() {
+            const state = getState();
+            const req = getDestinationRequirements(state);
+            setStory(`🏪 Prepare. (Need: $${req.money}, ${req.items.join(', ')})`);
+            const choices = [
+                { label: '💼 Work (+$12, -1 day)', action: () => {
+                    modifyStat('money', 12); advanceDay(1);
+                    addLog('Worked a day. +$12', 'info');
+                    act1_prep_continue();
+                }},
+                { label: '💪 Better job (upgrade)', action: getBetterJob },
+                { label: '🛒 Buy supplies ($5 for +25)', action: () => {
+                    if (getState().money >= 5) { modifyStat('money', -5); modifyStat('supplies', 25); addLog('Bought supplies.', 'info'); }
+                    else { addLog('Not enough money!', 'bad'); }
+                    act1_prep_continue();
+                }},
+                { label: '🎫 Buy ticket ($30)', action: getTicket },
+                { label: '📱 Buy phone ($20)', action: getPhone },
+                { label: '🎭 Buy disguise ($40)', action: getDisguise },
+                { label: '🤝 Find contact ($15, -1 day)', action: findContact },
+                { label: '💕 Strengthen relationship ($10, -1 day)', action: strengthenRelationship },
+                { label: '🧘 Reduce stress', action: reduceStress },
+                { label: '🕊️ Lower wanted', action: lowerWanted },
+                { label: '🛂 Get passport', action: getPassport },
+                { label: '📅 Extend visa', action: extendVisa },
+                { label: '🛏️ Rest & heal', action: restAndHeal },
+                { label: '🏛️ Join a faction', action: selectFaction },
+                { label: '⭐ Allocate skill points', action: showSkillAllocation },
+                { label: '✅ Done', action: () => {
+                    const s = getState();
+                    const req2 = getDestinationRequirements(s);
+                    if (s.money < req2.money) { addLog(`Need $${req2.money}.`, 'bad'); return; }
+                    if (!checkRequiredItems(s)) {
+                        addLog(`Need ${req2.items.join(', ')}.`, 'bad'); 
+                        return;
+                    }
+                    s.actCompleted.prep = true;
+                    setState(s);
+                    addLog('You begin your journey.', 'good');
+                    act2_travel();
+                }},
+            ];
+            renderChoices(choices);
+            updateUI();
+        }
+
+        function checkRequiredItems(state) {
+            const reqs = {
+                canada: { items: ['passport'] },
+                mexico: { items: ['cash'] },
+                europe: { items: ['ticket','passport'] },
+                asia: { items: ['ticket','passport','phone'] }
+            };
+            const req = reqs[state.destination];
+            if (!req) return true;
+            for (let item of req.items) {
+                if (item === 'passport' && !state.hasPassport) return false;
+                if (item === 'ticket' && !state.hasTicket) return false;
+                if (item === 'phone' && !state.hasPhone) return false;
+                if (item === 'cash' && state.money < 20) return false;
+            }
+            return true;
+        }
+
+        function getDestinationRequirements(state) {
+            const reqs = {
+                canada: { money: 30, items: ['passport'] },
+                mexico: { money: 50, items: ['cash'] },
+                europe: { money: 80, items: ['ticket','passport'] },
+                asia: { money: 120, items: ['ticket','passport','phone'] }
+            };
+            return reqs[state.destination] || { money: 30, items: [] };
+        }
+
+        // ===================== ACT 2: TRAVEL =====================
+        function act2_travel() {
+            const state = getState();
+            state.phase = 'act2_travel';
+            setState(state);
+            const states = ['texas','newyork','california','florida'];
+            if (!state.currentState) {
+                setStory('🧭 TRAVEL. Choose your starting state.');
+                renderChoices(states.filter(s => !state.visitedCities.includes(s)).map(s => ({
+                    label: `📍 ${s.charAt(0).toUpperCase()+s.slice(1)}`, action: () => {
+                        const st = getState();
+                        st.currentState = s;
+                        st.visitedCities.push(s);
+                        setState(st);
+                        addLog(`Arrived in ${s}.`, 'info');
+                        act2_travel_loop();
+                    }
+                })));
+                updateUI();
+                return;
+            }
+            act2_travel_loop();
+        }
+
+        function act2_travel_loop() {
+            const state = getState();
+            if (state.gameOver) return;
+            setStory(`🚗 In ${state.currentState}. Day ${state.day}. Supplies: ${state.supplies}, Money: $${state.money}`);
+            const choices = [
+                { label: '🚶 Explore', action: () => {
+                    const r = Math.random();
+                    const s = getState();
+                    if (r < 0.15) { modifyStat('supplies', 25); addLog('Found supplies! +25', 'good'); }
+                    else if (r < 0.30) { modifyStat('money', 15); addLog('Found money! +$15', 'good'); }
+                    else if (r < 0.45) {
+                        const items = ['hasMap','hasBackpack','hasTicket','hasCash','hasDisguise','hasCompass'];
+                        const item = items[Math.floor(Math.random()*items.length)];
+                        if (!s[item]) {
+                            modifyStat(item, 1);
+                            const names = { hasMap:'Map', hasBackpack:'Backpack', hasTicket:'Ticket', hasCash:'Cash', hasDisguise:'Disguise', hasCompass:'Compass' };
+                            const quality = ['poor', 'good', 'excellent'][Math.floor(Math.random() * 3)];
+                            s.itemQuality[item] = quality;
+                            setState(s);
+                            addLog(`Found a ${quality} ${names[item] || item}!`, 'good');
+                        } else { addLog('Found nothing useful.', 'info'); }
+                    } else if (r < 0.55) {
+                        if (Math.random() > 0.5) { modifyStat('reputation', 1); addLog('Helped a local. Rep +1', 'good'); }
+                        else { modifyStat('wanted', 1); addLog('Got into trouble. Wanted +1', 'bad'); }
+                    } else { addLog('Nothing interesting today.', 'info'); }
+                    advanceDay(1);
+                    act2_travel_loop();
+                }},
+                { label: '🤝 Contact NPC', action: () => {
+                    const st = getState();
+                    const avail = st.contacts.filter(c => !st.burnedContacts.includes(c) && (st.npcFavors[c] || 0) > 0);
+                    if (avail.length === 0) { addLog('No contacts available.', 'bad'); act2_travel_loop(); return; }
+                    const contact = avail[Math.floor(Math.random()*avail.length)];
+                    st.npcFavors[contact] = (st.npcFavors[contact] || 0) - 1;
+                    setState(st);
+                    const reward = Math.random();
+                    if (reward < 0.33) modifyStat('money', 12);
+                    else if (reward < 0.66) modifyStat('supplies', 20);
+                    else {
+                        const items = ['hasMap','hasBackpack','hasTicket','hasCash','hasDisguise'];
+                        const item = items[Math.floor(Math.random()*items.length)];
+                        if (!st[item]) {
+                            modifyStat(item, 1);
+                            const names = { hasMap:'Map', hasBackpack:'Backpack', hasTicket:'Ticket', hasCash:'Cash', hasDisguise:'Disguise' };
+                            addLog(`${contact} gave you a ${names[item] || item}!`, 'good');
+                        } else { modifyStat('money', 8); addLog(`${contact} helped. +$8`, 'good'); }
+                    }
+                    if (st.activeNPC === contact) modifyStat('relationship', 1);
+                    advanceDay(1);
+                    act2_travel_loop();
+                }},
+                { label: '🚗 Travel', action: () => {
+                    const st = getState();
+                    const states = ['texas','newyork','california','florida'].filter(s => !st.visitedCities.includes(s));
+                    if (states.length === 0) { 
+                        addLog('Visited all states! Head to border.', 'good'); 
+                        if (!st.achievements.includes('nomad')) {
+                            st.achievements.push('nomad');
+                            setState(st);
+                            addLog('🏅 Unlocked: Nomad!', 'special');
+                        }
+                        act3_border(); 
+                        return; 
+                    }
+                    setStory('Where to next?');
+                    renderChoices(states.map(s => ({
+                        label: `📍 ${s.charAt(0).toUpperCase()+s.slice(1)}`, action: () => {
+                            const st2 = getState();
+                            st2.currentState = s;
+                            st2.visitedCities.push(s);
+                            setState(st2);
+                            const discount = st2.characterClass === 'mechanic' ? 0.5 : 1;
+                            const travelCost = Math.floor((3 + Math.random() * 3) * discount);
+                            modifyStat('money', -travelCost); 
+                            advanceDay(2);
+                            addLog(`Traveled to ${s}. Cost: $${travelCost}`, 'info');
+                            triggerRandomTravelEvent();
+                            act2_travel_loop();
+                        }
+                    })));
+                    return;
+                }},
+                { label: '💪 Better job', action: getBetterJob },
+                { label: '🧘 Reduce stress', action: reduceStress },
+                { label: '🕊️ Lower wanted', action: lowerWanted },
+                { label: '🛂 Get passport', action: getPassport },
+                { label: '📅 Extend visa', action: extendVisa },
+                { label: '⭐ Allocate skill points', action: showSkillAllocation },
+                { label: '💕 Strengthen relationship', action: strengthenRelationship },
+                { label: '🛏️ Rest & heal', action: restAndHeal },
+                { label: '🏛️ Join a faction', action: selectFaction },
+                { label: '🛂 Head to border', action: () => {
+                    const st = getState();
+                    if (st.visitedCities.length < 2) { addLog('Visit at least 2 states first.', 'bad'); act2_travel_loop(); return; }
+                    st.actCompleted.travel = true;
+                    setState(st);
+                    addLog('You reach the border zone.', 'good');
+                    act3_border();
+                }},
+            ];
+            renderChoices(choices);
+            updateUI();
+        }
+
+        function triggerRandomTravelEvent() {
+            if (Math.random() < 0.25) {
+                const st = getState();
+                st.eventTriggered = true;
+                setState(st);
+                const events = [
+                    { text: '🌧️ Storm! Lose 20 supplies.', bad: true, effect: () => modifyStat('supplies', -20) },
+                    { text: '🤝 Stranger gives $25.', bad: false, effect: () => modifyStat('money', 25) },
+                    { text: '🚨 Border patrol! +2 Wanted.', bad: true, effect: () => modifyStat('wanted', 2) },
+                    { text: '📡 Found shortcut! +3 Navigation.', bad: false, effect: () => modifyStat('navigation', 3) },
+                    { text: '💪 You trained hard. Grit +2.', bad: false, effect: () => modifyStat('grit', 2) },
+                    { text: '📱 Found a phone!', bad: false, effect: () => {
+                        if (!st.hasPhone) { modifyStat('hasPhone', 1); addLog('Found a phone!', 'good'); }
+                    }},
+                ];
+                const evt = events[Math.floor(Math.random()*events.length)];
+                addLog(evt.text, evt.bad ? 'bad' : 'good');
+                evt.effect();
+                updateUI();
+            }
+        }
+
+        // ===================== ACT 3: BORDER =====================
+        function act3_border() {
+            const state = getState();
+            state.phase = 'act3_border';
+            state.scenarioStage = 0;
+            state.borderAttempts = 0;
+            setState(state);
+            borderScenario();
+        }
+
+        function borderScenario() {
+            const state = getState();
+            if (state.gameOver) return;
+            
+            const weather = WEATHERS[state.weather % WEATHERS.length];
+            const weatherMod = weather.borderMod;
+            const factionBonus = getFactionBonus(state);
+            const classBonus = state.characterClass === 'smuggler' ? 0.1 : 0;
+            const totalBonus = weatherMod + factionBonus + classBonus;
+            
+            const scenarios = [
+                { 
+                    stage: 0,
+                    text: `🛂 BORDER: Approach checkpoint. Weather: ${weather.emoji} ${weather.name} (${weatherMod > 0 ? '+' : ''}${Math.round(weatherMod*100)}% bonus). What's your strategy?`,
+                    choices: [
+                        { label: '🚶 Walk (Charm)', action: () => borderStage('walk', totalBonus) },
+                        { label: '🚗 Drive (Grit)', action: () => borderStage('drive', totalBonus) },
+                        { label: '✈️ Fly (Streetwise)', action: () => borderStage('fly', totalBonus) },
+                        { label: '🚤 Boat (Navigation)', action: () => borderStage('boat', totalBonus) },
+                    ]
+                },
+                {
+                    stage: 1,
+                    text: '🛂 STAGE 2: Inner checkpoint. Guards are suspicious. (Mini-game available)',
+                    choices: [
+                        { label: '💬 Talk (Charm+Rep)', action: () => borderStage('talk', totalBonus) },
+                        { label: '💨 Run (Grit)', action: () => borderStage('run', totalBonus) },
+                        { label: '🫣 Hide (Nav+Supplies)', action: () => borderStage('hide', totalBonus) },
+                        { label: '💰 Bribe (Money)', action: () => borderStage('bribe', totalBonus) },
+                        { label: '🎮 Play mini-game', action: () => {
+                            startMiniGame('dialogue', (result) => {
+                                if (result) {
+                                    addLog('✅ Mini-game helped you pass!', 'good');
+                                    state.scenarioStage++;
+                                    setState(state);
+                                    borderScenario();
+                                } else {
+                                    addLog('❌ Mini-game failed. Try something else.', 'bad');
+                                    borderScenario();
+                                }
+                            });
+                        }},
+                    ]
+                },
+                {
+                    stage: 2,
+                    text: '🛂 FINAL STAGE: Exit in sight! One last obstacle.',
+                    choices: [
+                        { label: '🏃 Sprint (Grit)', action: () => borderStage('sprint', totalBonus) },
+                        { label: '🕵️ Blend in (Streetwise)', action: () => borderStage('blend', totalBonus) },
+                        { label: '🆘 Contact help', action: () => borderStage('contact_help', totalBonus) },
+                        { label: '🎭 Disguise (Charm+items)', action: () => borderStage('disguise', totalBonus) },
+                        { label: '🎮 Play mini-game', action: () => {
+                            startMiniGame('quicktime', (result) => {
+                                if (result) {
+                                    addLog('✅ Mini-game helped you escape!', 'good');
+                                    state.scenarioStage++;
+                                    setState(state);
+                                    borderScenario();
+                                } else {
+                                    addLog('❌ Mini-game failed. Try something else.', 'bad');
+                                    borderScenario();
+                                }
+                            });
+                        }},
+                    ]
+                }
+            ];
+
+            if (state.scenarioStage >= 3 || state.escapeSuccess) {
+                borderComplete();
+                return;
+            }
+
+            const current = scenarios.find(s => s.stage === state.scenarioStage);
+            if (!current) {
+                borderComplete();
+                return;
+            }
+
+            setStory(current.text);
+            renderChoices(current.choices.map(c => ({
+                ...c,
+                action: () => {
+                    addLog(`Stage ${state.scenarioStage+1}: ${c.label}`, 'info');
+                    c.action();
+                }
+            })));
+            updateUI();
+        }
+
+        function borderStage(action, totalBonus) {
+            const state = getState();
+            let chance = 0.3;
+
+            const actionMap = {
+                walk: { base: 0.4, skill: state.charm * 0.06 },
+                drive: { base: 0.4, skill: state.grit * 0.06 },
+                fly: { base: 0.45, skill: state.streetwise * 0.06 },
+                boat: { base: 0.4, skill: state.navigation * 0.06 },
+                talk: { base: 0.5, skill: state.charm * 0.08 + state.reputation * 0.02 },
+                run: { base: 0.35, skill: state.grit * 0.08 - state.stress * 0.02 },
+                hide: { base: 0.4, skill: state.navigation * 0.06 + state.supplies * 0.001 },
+                bribe: { base: 0.6, skill: state.money * 0.005 + state.streetwise * 0.03 },
+                sprint: { base: 0.3, skill: state.grit * 0.1 - state.stress * 0.03 },
+                blend: { base: 0.5, skill: state.streetwise * 0.08 + state.charm * 0.03 },
+                contact_help: { base: 0.55, skill: (state.npcFavors[state.activeNPC] || 0) * 0.1 + state.relationship * 0.05 },
+                disguise: { base: 0.5, skill: state.charm * 0.05 + (state.hasDisguise ? 0.15 : 0) },
+            };
+
+            const info = actionMap[action];
+            if (info) {
+                chance = info.base + info.skill + totalBonus;
+                if (action === 'bribe') {
+                    const cost = 15 + state.scenarioStage * 5;
+                    if (state.money < cost) {
+                        addLog(`Need $${cost} to bribe.`, 'bad');
+                        borderScenario();
+                        return;
+                    }
+                    modifyStat('money', -cost);
+                }
+                if (action === 'contact_help') {
+                    if (!state.activeNPC || !state.contacts.includes(state.activeNPC) || state.burnedContacts.includes(state.activeNPC)) {
+                        addLog('No contact available.', 'bad');
+                        borderScenario();
+                        return;
+                    }
+                    state.npcFavors[state.activeNPC] = (state.npcFavors[state.activeNPC] || 0) - 1;
+                    if ((state.npcFavors[state.activeNPC] || 0) < 0) state.npcFavors[state.activeNPC] = 0;
+                    setState(state);
+                }
+                if (action === 'disguise' && state.hasDisguise) chance += 0.15;
+                if (action === 'walk' && state.hasPassport) chance += 0.1;
+                if (action === 'drive' && state.characterClass === 'mechanic') chance += 0.1;
+                if (action === 'talk' && state.characterClass === 'journalist') chance += 0.15;
+            }
+
+            if (state.hasPassport) chance += 0.05;
+            if (state.hasMap) chance += 0.03;
+            if (state.hasPhone) chance += 0.02;
+            if (state.hasCompass) chance += 0.05;
+            
+            // Item quality bonuses
+            for (let [item, quality] of Object.entries(state.itemQuality || {})) {
+                if (quality === 'excellent') chance += 0.05;
+                else if (quality === 'good') chance += 0.02;
+            }
+
+            if (state.wanted > 3) chance -= 0.1 * (state.wanted - 2);
+            if (state.stress > 5) chance -= 0.05 * (state.stress - 4);
+            if (state.reputation > 3) chance += 0.05;
+            if (state.relationship > 3) chance += 0.05;
+            if (state.supplies < 30) chance -= 0.1;
+            if (state.factionRep > 3) chance += 0.03;
+
+            chance = Math.min(Math.max(chance, 0.05), 0.95);
+            const success = Math.random() < chance;
+
+            if (success) {
+                addLog(`✅ Stage ${state.scenarioStage+1} passed! (${Math.round(chance*100)}%)`, 'good');
+                modifyStat('reputation', 1);
+                state.scenarioStage++;
+                setState(state);
+                if (state.scenarioStage >= 3) {
+                    state.escapeSuccess = true;
+                    setState(state);
+                    borderComplete();
+                } else {
+                    borderScenario();
+                }
+            } else {
+                addLog(`❌ Stage ${state.scenarioStage+1} failed. (${Math.round(chance*100)}%)`, 'bad');
+                modifyStat('wanted', 2);
+                modifyStat('stress', 3);
+                state.borderAttempts++;
+                setState(state);
+                if (state.borderAttempts >= 4) {
+                    renderGameOver('captured');
+                    return;
+                }
+                borderScenario();
+            }
+            updateUI();
+        }
+
+        function borderComplete() {
+            const state = getState();
+            state.escapeSuccess = true;
+            state.gameOver = true;
+            state.phase = 'gameover';
+            setState(state);
+            const destNames = { canada:'Canada', mexico:'Mexico', europe:'Europe', asia:'Asia' };
+            setStory(`✅ ESCAPED TO ${destNames[state.destination]}! 🎉`);
+            addLog(`🎉 ESCAPED to ${destNames[state.destination]}!`, 'good');
+            
+            const score = state.money + state.supplies + (state.reputation * 2) + (state.relationship * 3) - (state.wanted * 5) - (state.stress * 2) + (state.charm + state.streetwise + state.navigation + state.grit) * 2;
+            addLog(`🏆 Score: ${score}`, 'special');
+
+            const rating = score > 80 ? 'legendary' : score > 50 ? 'great' : score > 20 ? 'good' : 'ok';
+            const ending = `${state.destination}_${rating}`;
+            if (!state.endingsUnlocked.includes(ending)) {
+                state.endingsUnlocked.push(ending);
+                setState(state);
+                addLog(`🏅 Unlocked: ${ending}`, 'special');
+            }
+
+            checkAchievements(state);
+            renderGameOver('success');
+        }
+
+        // ===================== ACHIEVEMENTS =====================
+        function checkAchievements(state) {
+            const achievements = [];
+            if (state.escapeSuccess) achievements.push('first_escape');
+            if (state.destination === 'canada') achievements.push('canada');
+            if (state.destination === 'mexico') achievements.push('mexico');
+            if (state.destination === 'europe') achievements.push('europe');
+            if (state.destination === 'asia') achievements.push('asia');
+            if (state.visitedCities.length >= 4) achievements.push('nomad');
+            if (state.money >= 100) achievements.push('rich');
+            if (state.relationship >= 8) achievements.push('friendship');
+            if (state.wanted === 0 && state.escapeSuccess) achievements.push('clean');
+            if (state.hasPassport) achievements.push('documented');
+            if ((state.jobLevel || 1) >= 5) achievements.push('career');
+            if (state.contacts.length >= 4) achievements.push('networked');
+            if (state.faction) achievements.push('faction');
+            if (state.characterClass) achievements.push('class');
+            if (state.itemQuality && Object.keys(state.itemQuality).length >= 3) achievements.push('collector');
+            
+            for (let a of achievements) {
+                if (!state.achievements.includes(a)) {
+                    state.achievements.push(a);
+                    addLog(`🏅 Achievement: ${a}!`, 'special');
+                }
+            }
+            setState(state);
+        }
+
+        function showAchievements() {
+            const state = getState();
+            const names = {
+                first_escape: 'First Escape', canada: 'Maple Leaf', mexico: 'South Bound',
+                europe: 'Atlantic Cross', asia: 'Pacific Voyage', nomad: 'Nomad',
+                rich: 'Rich', friendship: 'Friendship', clean: 'Clean',
+                documented: 'Documented', career: 'Career', networked: 'Networked',
+                faction: 'Faction Member', class: 'Class Act', collector: 'Collector'
+            };
+            const descs = {
+                first_escape: 'Escape the US', canada: 'Escape to Canada',
+                mexico: 'Escape to Mexico', europe: 'Escape to Europe',
+                asia: 'Escape to Asia', nomad: 'Visit all 4 states',
+                rich: 'Have over $100', friendship: 'Reach relationship 8+',
+                clean: 'Escape with 0 wanted', documented: 'Get a passport',
+                career: 'Reach job level 5', networked: 'Have 4+ contacts',
+                faction: 'Join a faction', class: 'Choose a character class',
+                collector: 'Collect 3+ items'
+            };
+
+            let html = '🏅 ACHIEVEMENTS:\n\n';
+            let count = 0;
+            const all = Object.keys(names);
+            for (let a of all) {
+                const unlocked = state.achievements.includes(a);
+                html += `${unlocked ? '✅' : '⬜'} ${names[a]}: ${descs[a]}\n`;
+                if (unlocked) count++;
+            }
+            html += `\n⭐ ${count}/${all.length} unlocked`;
+            setStory(html);
+            renderChoices([{ label: '🔙 Back', action: () => { 
+                if (state.gameOver && state.escapeSuccess) renderGameOver('success');
+                else if (state.gameOver) renderGameOver('failed');
+                else refreshCurrentScreen();
+            } }]);
+        }
+
+        // ===================== RESET =====================
+        function resetGame() {
+            const base = createBaseState();
+            if (gameMode === 'team' || gameMode === 'competitive') {
+                G1 = createBaseState();
+                G2 = createBaseState();
+                teamGameActive = true;
+                currentPlayer = 1;
+                G = G1;
+                addLog(`👥 ${gameMode === 'competitive' ? '🏆 Competitive' : '👥 Team'} mode started!`, 'special');
+            } else {
+                G = base;
+                G1 = null;
+                G2 = null;
+                teamGameActive = false;
+                addLog('👤 Single player started.', 'info');
+            }
+            logArea.innerHTML = '';
+            addLog('🔄 New game.', 'info');
+            updateUI();
+            selectClass();
+        }
+
+        function resetSkills() {
+            const state = getState();
+            state.charm = 0; state.streetwise = 0; state.navigation = 0; state.grit = 0; state.skillPoints = 6;
+            setState(state);
+            addLog('Skills reset. +2 bonus points.', 'info');
+            updateUI();
+            showSkillAllocation();
+        }
+
+        // ===================== MODE SWITCHING =====================
+        function switchMode(mode) {
+            gameMode = mode;
+            modeSingle.classList.toggle('active', mode === 'single');
+            modeTeam.classList.toggle('active', mode === 'team');
+            modeCompetitive.classList.toggle('active', mode === 'competitive');
+            
+            if (mode === 'team' || mode === 'competitive') {
+                if (!G1) { G1 = createBaseState(); G2 = createBaseState(); }
+                teamGameActive = true;
+                currentPlayer = 1;
+                G = G1;
+                addLog(`${mode === 'competitive' ? '🏆 Competitive' : '👥 Team'} mode activated.`, 'special');
+            } else {
+                teamGameActive = false;
+                if (G1) G = JSON.parse(JSON.stringify(currentPlayer === 1 ? G1 : G2));
+                addLog('👤 Single mode activated.', 'info');
+            }
+            updateUI();
+            refreshCurrentScreen();
+        }
+
+        function endTurn() {
+            if (gameMode !== 'team' && gameMode !== 'competitive') return;
+            if (!teamGameActive) return;
+            const state = getState();
+            if (state.gameOver) { addLog('Game is over.', 'info'); return; }
+            
+            // For competitive mode, check if both players have finished
+            if (gameMode === 'competitive') {
+                const otherState = currentPlayer === 1 ? G2 : G1;
+                if (otherState && otherState.gameOver) {
+                    addLog('🏆 Both players have finished!', 'special');
+                    const winner = competitiveScores.p1 > competitiveScores.p2 ? 'P1' : 
+                                   competitiveScores.p2 > competitiveScores.p1 ? 'P2' : 'Tie';
+                    setStory(`🏆 COMPETITIVE MODE COMPLETE!\n${winner} wins! P1: ${competitiveScores.p1}, P2: ${competitiveScores.p2}`);
+                    renderChoices([{ label: '🔄 Play again', action: resetGame }]);
+                    updateUI();
+                    return;
+                }
+            }
+            
+            currentPlayer = currentPlayer === 1 ? 2 : 1;
+            addLog(`🔄 Turn passed to Player ${currentPlayer}`, 'special');
+            updateUI();
+            refreshCurrentScreen();
+        }
+
+        // ===================== INIT =====================
+        resetBtn.addEventListener('click', resetGame);
+        resetSkillsBtn.addEventListener('click', resetSkills);
+        endTurnBtn.addEventListener('click', endTurn);
+        saveBtn.addEventListener('click', saveGame);
+        loadBtn.addEventListener('click', loadGame);
+        modeSingle.addEventListener('click', () => switchMode('single'));
+        modeTeam.addEventListener('click', () => switchMode('team'));
+        modeCompetitive.addEventListener('click', () => switchMode('competitive'));
+
+        resetGame();
+    })();
+</script>
+</body>
+</html>
