@@ -164,7 +164,7 @@
     display:flex; align-items:center; justify-content:center;
     background-repeat:no-repeat;
   }
-  /* gift-box cover */
+
   .tile .cover {
     position:absolute; inset:0; z-index:2;
     background:
@@ -176,13 +176,13 @@
     display:flex; align-items:center; justify-content:center;
     color:#f5d742; font-size:1.1rem;
     opacity:1; transition:opacity .35s ease;
+    pointer-events:none;
   }
   body:not(.anim-ready) .tile .cover { transition:none; }
   .tile.revealed .cover { opacity:0; pointer-events:none; }
   .tile.locked { cursor:not-allowed; }
   .tile.locked .cover { filter:brightness(.55) grayscale(.35); }
 
-  /* reveal sparkle */
   .tile.revealed::after {
     content:''; position:absolute; inset:0; pointer-events:none; z-index:3;
     background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.55), transparent 60%);
@@ -285,7 +285,7 @@
       </span>
     </h2>
 
-    <div class="size-picker">
+    <div class="size-picker" id="sizePickerRow">
       <label for="gridSizeSelect" style="font-weight:700; color:#f5d742;">🧩 Grid Size:</label>
       <select id="gridSizeSelect" class="size-select">
         <option value="1">1 × 1 (1 tile · test)</option>
@@ -297,7 +297,7 @@
       </select>
     </div>
 
-    <div class="size-picker">
+    <div class="size-picker" id="clueInputRow">
       <input type="text" id="clueInput" class="clue-input" maxlength="120" placeholder="Optional Secret Santa note or clue for U2...">
     </div>
 
@@ -371,26 +371,41 @@
   let nextMidnight  = null;
   let soundEnabled  = true;
   let snowEnabled   = true;
+  let isSharedView  = false;
 
   const $ = id => document.getElementById(id);
   const burger=$('burger'), sidenav=$('sidenav'), soundBtn=$('soundBtn'), snowBtn=$('snowBtn');
+  const sizePickerRow=$('sizePickerRow'), clueInputRow=$('clueInputRow');
   const gridSizeSelect=$('gridSizeSelect'), clueInput=$('clueInput'), clueBanner=$('clueBanner');
   const emptyState=$('emptyState'), gridWrap=$('gridWrap'), grid=$('grid');
   const progressText=$('progressText'), progressPct=$('progressPct'), progressFill=$('progressFill');
   const countdownDays=$('countdownDays');
   const fileInput=$('fileInput'), uploadControls=$('uploadControls');
-  const revealTileBtn=$('revealTileBtn'), uploadAgainBtn=$('uploadAgainBtn');
+  const revealTileBtn=$('revealTileBtn'), uploadAgainBtn=$('uploadAgainBtn'), navUpload=$('navUpload');
   const copyLinkBtn=$('copyLinkBtn'), shareBox=$('shareBox'), shareInput=$('shareInput'), copyNowBtn=$('copyNowBtn');
   const navCopyLink=$('navCopyLink');
   const tileNote=$('tileNote'), timerEl=$('timer'), timerNote=$('timerNote');
   const sideTrack=$('sideSantaTrack'), sideRig=$('sideSantaRig'), snowCanvas=$('snowCanvas');
   const shakeBtn=$('shakeBtn'), saveBtn=$('saveBtn');
 
+  function applyRecipientLockdown() {
+    sizePickerRow.style.display = isSharedView ? 'none' : 'flex';
+    clueInputRow.style.display = isSharedView ? 'none' : 'flex';
+    gridSizeSelect.disabled = isSharedView;
+    clueInput.readOnly = isSharedView;
+    uploadAgainBtn.style.display = isSharedView ? 'none' : 'inline-flex';
+    navUpload.style.display = isSharedView ? 'none' : 'block';
+    if (isSharedView) {
+      uploadControls.style.display = 'none';
+      shareBox.classList.remove('visible');
+    }
+  }
+
   // ============ CANVAS SNOWFALL ============
   const snowCtx = snowCanvas.getContext('2d');
   let snowW = 0, snowH = 0;
   const flakes = [];
-  const bursts = []; // temporary click-spawned flakes
+  const bursts = [];
 
   function resizeSnow() {
     snowW = snowCanvas.width = window.innerWidth;
@@ -411,7 +426,6 @@
     });
   }
 
-  // click-to-sprinkle
   function spawnBurst(x, y) {
     if (!snowEnabled) return;
     for (let i = 0; i < 14; i++) {
@@ -428,7 +442,6 @@
     }
   }
   window.addEventListener('pointerdown', e => {
-    // don't burst when interacting with the santa rig (already used for drag)
     if (sideRig.contains(e.target)) return;
     spawnBurst(e.clientX, e.clientY);
   }, { passive: true });
@@ -449,7 +462,6 @@
         snowCtx.fill();
       }
     }
-    // bursts always render (they fade out fast)
     for (let i = bursts.length - 1; i >= 0; i--) {
       const b = bursts[i];
       b.x += b.vx; b.y += b.vy;
@@ -501,10 +513,8 @@
   }
   function playChime(complete = false){
     if (complete) {
-      // Jingle Bells snippet: E E E, E E E, E G C D E
       playNotes([659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25]);
     } else {
-      // little ascending arpeggio
       playNotes([587.33, 880, 1046.5]);
     }
   }
@@ -591,6 +601,15 @@
   function storageKey(id){ return STORE_PREFIX + id; }
   function totalTiles(){ return gridSize * gridSize; }
 
+  function normalizeRevealed(){
+    const count = totalTiles();
+    if(revealed.length !== count){
+      const fixed = new Array(count).fill(false);
+      for(let k = 0; k < Math.min(revealed.length, count); k++) fixed[k] = !!revealed[k];
+      revealed = fixed;
+    }
+  }
+
   function renderClue(){
     const trimmed = (clueText || '').trim();
     if(trimmed){
@@ -675,6 +694,7 @@
     }
   }
   clueInput.addEventListener('input', () => {
+    if(isSharedView){ clueInput.value = clueText; return; }
     clueText = clueInput.value.slice(0, 120);
     renderClue();
     if(imageData){
@@ -750,6 +770,7 @@
     if(hash.startsWith('#p=')){
       const shared = decodePayload(hash.slice(3));
       if(shared){
+        isSharedView = true;
         puzzleId  = shared.id;
         gridSize  = shared.g;
         clueText  = shared.note || '';
@@ -776,10 +797,10 @@
         return true;
       }
     }
+    isSharedView = false;
     try{
       const keys = Object.keys(localStorage).filter(k => k.startsWith(STORE_PREFIX));
       if(keys.length === 0) return false;
-      // pick the key with the newest timestamp if any, else last key
       let chosen = keys[keys.length - 1];
       const raw = localStorage.getItem(chosen);
       if(!raw) return false;
@@ -818,6 +839,7 @@
     grid.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
     grid.style.gridTemplateRows = `repeat(${gridSize}, 1fr)`;
     grid.innerHTML = '';
+    normalizeRevealed();
     const count = totalTiles();
     for(let i = 0; i < count; i++){
       const tile = document.createElement('div');
@@ -840,8 +862,12 @@
     }
   }
 
-  // ============ grid size change (with confirmation) ============
+  // ============ grid size change (locked in shared view) ============
   gridSizeSelect.addEventListener('change', () => {
+    if(isSharedView){
+      gridSizeSelect.value = String(gridSize);
+      return;
+    }
     const newSize = Number(gridSizeSelect.value);
     if(newSize === gridSize) return;
     if(imageData && revealed.some(Boolean)){
@@ -866,20 +892,37 @@
   });
 
   // ============ reveal logic ============
-  function canRevealToday(){ return lastRevealDay !== dayStr(); }
+  function canRevealToday(){
+    if(!revealed.some(Boolean)) return true;
+    return lastRevealDay !== dayStr();
+  }
 
   function onTileClick(i){
     if(!imageData) return;
-    if(!canRevealToday()){
-      tileNote.textContent = 'You already revealed a tile today — come back after midnight!';
+
+    normalizeRevealed();
+
+    if(revealed[i]){
+      tileNote.textContent = 'That tile is already revealed.';
       return;
     }
-    if(revealed[i]) return;
+
+    if(!canRevealToday()){
+      tileNote.textContent = 'You already revealed a tile today — come back after midnight!';
+      const t = grid.children[i];
+      if(t){
+        t.style.outline = '2px solid #f5d742';
+        setTimeout(() => { t.style.outline = ''; }, 400);
+      }
+      return;
+    }
 
     revealed[i] = true;
     const tile = grid.children[i];
-    applyImageToTile(tile, i);
-    tile.classList.add('revealed');
+    if(tile){
+      applyImageToTile(tile, i);
+      tile.classList.add('revealed');
+    }
 
     lastRevealDay = dayStr();
     nextMidnight  = nextMidnightTs();
@@ -897,6 +940,7 @@
   }
 
   revealTileBtn.addEventListener('click', () => {
+    normalizeRevealed();
     const unrevealed = revealed.map((val, idx) => (!val ? idx : -1)).filter(idx => idx !== -1);
     if(unrevealed.length > 0 && canRevealToday()){
       const randomIdx = unrevealed[Math.floor(Math.random() * unrevealed.length)];
@@ -907,7 +951,7 @@
   // ============ shake the gift ============
   shakeBtn.addEventListener('click', () => {
     grid.classList.remove('shake');
-    void grid.offsetWidth; // restart animation
+    void grid.offsetWidth;
     grid.classList.add('shake');
     playShakeJingle();
     if(snowEnabled){
@@ -935,12 +979,15 @@
 
   // ============ UI refresh ============
   function refreshUI(){
+    applyRecipientLockdown();
     renderClue();
     const hasImg = !!imageData;
     emptyState.style.display = hasImg ? 'none' : 'block';
     gridWrap.style.display   = hasImg ? 'block' : 'none';
-    uploadControls.style.display = hasImg ? 'none' : 'flex';
+    uploadControls.style.display = (!hasImg && !isSharedView) ? 'flex' : 'none';
     if(!hasImg){ shareBox.classList.remove('visible'); return; }
+
+    normalizeRevealed();
 
     if(grid.children.length !== totalTiles()) buildGrid();
     renderProgress();
@@ -965,11 +1012,11 @@
     Array.from(grid.children).forEach((t, i) => {
       if(!revealed[i]) t.classList.toggle('locked', !canRevealToday());
     });
-    // syncRigToScroll removed from here — bound to scroll/resize instead
   }
 
   // ============ upload ============
   fileInput.addEventListener('change', async e => {
+    if(isSharedView){ fileInput.value = ''; return; }
     const f = e.target.files[0];
     if(!f) return;
     try{
@@ -999,7 +1046,9 @@
       tileNote.textContent = 'Could not process that image — please try another one.';
     }
   });
-  uploadAgainBtn.addEventListener('click', () => fileInput.click());
+  uploadAgainBtn.addEventListener('click', () => {
+    if(!isSharedView) fileInput.click();
+  });
 
   // ============ reset ============
   function resetAll(){
@@ -1007,6 +1056,7 @@
     if(window.location.hash.startsWith('#p=')){
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
+    isSharedView  = false;
     puzzleId      = 'default';
     imageData     = null;
     clueText      = '';
@@ -1032,8 +1082,9 @@
       document.getElementById(a.dataset.target).scrollIntoView({ behavior: 'smooth' });
     });
   });
-  $('navUpload').addEventListener('click', e => {
-    e.preventDefault(); sidenav.classList.remove('open'); fileInput.click();
+  navUpload.addEventListener('click', e => {
+    e.preventDefault(); sidenav.classList.remove('open');
+    if(!isSharedView) fileInput.click();
   });
 
   // ============ timers ============
@@ -1043,10 +1094,12 @@
   const had = load();
   if(had){
     buildGrid();
-    const url = buildShareUrl();
-    if(url.length <= MAX_URL_LEN){
-      shareBox.classList.add('visible');
-      shareInput.value = url;
+    if(!isSharedView){
+      const url = buildShareUrl();
+      if(url.length <= MAX_URL_LEN){
+        shareBox.classList.add('visible');
+        shareInput.value = url;
+      }
     }
   }
   refreshUI();
