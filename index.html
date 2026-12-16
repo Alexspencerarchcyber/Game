@@ -7,12 +7,8 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
 
-  html {
-    scrollbar-width: none;
-  }
-  body::-webkit-scrollbar {
-    display: none;
-  }
+  html { scrollbar-width: none; }
+  body::-webkit-scrollbar { display: none; }
 
   body {
     min-height:140vh;
@@ -24,55 +20,30 @@
 
   /* ================= CANVAS SNOW LAYER ================= */
   #snowCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 20;
+    position: fixed; top:0; left:0; width:100vw; height:100vh;
+    pointer-events:none; z-index:20;
   }
 
   /* ================= RIGHT-SIDE SANTA & REINDEER SLIDER ================= */
   .side-santa-track {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 48px;
-    height: 100vh;
-    z-index: 950;
-    background: linear-gradient(180deg, #091d26 0%, #123829 50%, #0a1f16 100%);
-    border-left: 2px solid #f5d742;
-    box-shadow: -4px 0 14px rgba(0, 0, 0, .55);
-    user-select: none;
-    touch-action: none;
+    position:fixed; top:0; right:0; width:48px; height:100vh; z-index:950;
+    background:linear-gradient(180deg,#091d26 0%,#123829 50%,#0a1f16 100%);
+    border-left:2px solid #f5d742;
+    box-shadow:-4px 0 14px rgba(0,0,0,.55);
+    user-select:none; touch-action:none;
   }
-
   .side-santa-rail {
-    position: absolute;
-    top: 16px;
-    bottom: 16px;
-    left: 50%;
-    width: 4px;
-    transform: translateX(-50%);
-    background: linear-gradient(180deg, #2e7d32, #f5d742, #c41e1e);
-    border-radius: 999px;
-    opacity: .75;
+    position:absolute; top:16px; bottom:16px; left:50%; width:4px;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg,#2e7d32,#f5d742,#c41e1e);
+    border-radius:999px; opacity:.75;
   }
-
   .side-santa-rig {
-    position: absolute;
-    left: 2px;
-    top: 0;
-    width: 44px;
-    height: 156px;
-    cursor: grab;
-    transform: translateY(0px);
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .75));
+    position:absolute; left:2px; top:0; width:44px; height:156px;
+    cursor:grab; transform:translateY(0px);
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.75));
   }
-  .side-santa-rig:active {
-    cursor: grabbing;
-  }
+  .side-santa-rig:active { cursor:grabbing; }
 
   /* ================= BURGER MENU ================= */
   .burger {
@@ -120,89 +91,55 @@
     padding-bottom:10px; margin-bottom:16px;
     border-bottom:2px dashed #f5d742; text-shadow:2px 2px 0 #8a1414;
   }
-  .header-toggles {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-  }
+  .header-toggles { display:flex; gap:8px; flex-wrap:wrap; }
   .sound-toggle {
-    background:#0a2419;
-    color:#f5d742;
-    border:2px solid #f5d742;
-    border-radius:999px;
-    padding:5px 12px;
-    font-size:.85rem;
-    font-weight:700;
-    cursor:pointer;
-    text-shadow:none;
+    background:#0a2419; color:#f5d742; border:2px solid #f5d742;
+    border-radius:999px; padding:5px 12px; font-size:.85rem; font-weight:700;
+    cursor:pointer; text-shadow:none;
   }
+  .sound-toggle:active { transform:translateY(1px); }
 
   .size-picker {
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    margin-bottom:14px;
-    font-size:.95rem;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+    gap:10px; margin-bottom:14px; font-size:.95rem;
   }
   .size-select, .clue-input {
-    background:#0a2419;
-    color:#fef9e7;
-    border:2px solid #f5d742;
-    border-radius:12px;
-    padding:7px 12px;
-    font-size:.95rem;
-    outline:none;
+    background:#0a2419; color:#fef9e7; border:2px solid #f5d742;
+    border-radius:12px; padding:7px 12px; font-size:.95rem; outline:none;
   }
-  .size-select {
-    font-weight:700;
-    cursor:pointer;
-  }
-  .clue-input {
-    width:100%;
-    max-width:440px;
-  }
+  .size-select { font-weight:700; cursor:pointer; }
+  .clue-input { width:100%; max-width:440px; }
 
-  .progress-wrap {
-    max-width:440px;
-    margin:0 auto 14px;
-  }
+  .progress-wrap { max-width:440px; margin:0 auto 14px; }
   .progress-label {
-    display:flex;
-    justify-content:space-between;
-    font-size:.9rem;
-    color:#f5d742;
-    margin-bottom:6px;
-    font-weight:700;
+    display:flex; justify-content:space-between; font-size:.9rem;
+    color:#f5d742; margin-bottom:6px; font-weight:700;
   }
   .progress-bar {
-    height:10px;
-    background:#071912;
-    border:1px solid #f5d742;
-    border-radius:999px;
-    overflow:hidden;
+    height:10px; background:#071912; border:1px solid #f5d742;
+    border-radius:999px; overflow:hidden;
   }
   .progress-fill {
-    height:100%;
-    width:0%;
-    background:linear-gradient(90deg, #2e7d32, #f5d742, #c41e1e);
+    height:100%; width:0%;
+    background:linear-gradient(90deg,#2e7d32,#f5d742,#c41e1e);
     transition:width .35s ease;
   }
 
   .clue-banner {
-    max-width:440px;
-    margin:14px auto 0;
-    padding:10px 14px;
-    background:rgba(196, 30, 30, .28);
-    border:1.5px solid #f5d742;
-    border-radius:14px;
-    font-size:.92rem;
-    color:#fef9e7;
-    text-align:center;
+    max-width:440px; margin:14px auto 0; padding:10px 14px;
+    background:rgba(196,30,30,.28); border:1.5px solid #f5d742;
+    border-radius:14px; font-size:.92rem; color:#fef9e7; text-align:center;
     display:none;
   }
   .clue-banner.visible { display:block; }
+
+  .countdown-days {
+    max-width:440px; margin:0 auto 14px; padding:8px 14px;
+    text-align:center; font-size:.95rem; font-weight:700;
+    background:rgba(245,215,66,.12);
+    border:1px dashed #f5d742; border-radius:14px;
+    color:#f5d742;
+  }
 
   /* ================= GRID ================= */
   .grid {
@@ -212,36 +149,46 @@
     box-shadow:0 0 0 3px #f5d742, 0 10px 24px #000c;
     padding:3px; overflow:hidden;
   }
+  .grid.shake { animation:giftShake .55s ease-in-out; }
+  @keyframes giftShake {
+    0%,100% { transform:translate(0,0) rotate(0deg); }
+    20% { transform:translate(-4px,2px) rotate(-1.5deg); }
+    40% { transform:translate(4px,-2px) rotate(1.5deg); }
+    60% { transform:translate(-3px,1px) rotate(-1deg); }
+    80% { transform:translate(3px,-1px) rotate(1deg); }
+  }
+
   .tile {
     position:relative; overflow:hidden; border-radius:3px;
-    background:#070707; cursor:pointer; user-select:none;
+    background-color:#070707; cursor:pointer; user-select:none;
     display:flex; align-items:center; justify-content:center;
+    background-repeat:no-repeat;
   }
-  .tile img {
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; pointer-events:none;
-    display:none;
-  }
-  .tile.revealed img {
-    display:block;
-  }
+  /* gift-box cover */
   .tile .cover {
     position:absolute; inset:0; z-index:2;
-    background:repeating-linear-gradient(45deg,#090909 0 8px,#141414 8px 16px);
-    border:1px solid #222;
+    background:
+      linear-gradient(45deg, transparent 46%, #f5d742 46% 54%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, #f5d742 46% 54%, transparent 54%),
+      repeating-linear-gradient(45deg, #a81818 0 10px, #8a1414 10px 20px);
+    border:1px solid #5e0e0e;
+    box-shadow:inset 0 0 0 2px #7a1a1a;
     display:flex; align-items:center; justify-content:center;
-    color:#444; font-size:1.1rem;
-    opacity:1;
+    color:#f5d742; font-size:1.1rem;
+    opacity:1; transition:opacity .35s ease;
   }
-  body.anim-ready .tile .cover {
-    transition:opacity .35s ease;
-  }
-  .tile.revealed .cover {
-    opacity:0;
-    pointer-events:none;
-  }
+  body:not(.anim-ready) .tile .cover { transition:none; }
+  .tile.revealed .cover { opacity:0; pointer-events:none; }
   .tile.locked { cursor:not-allowed; }
-  .tile.locked .cover { background:#050505; border-color:#3a0000; }
+  .tile.locked .cover { filter:brightness(.55) grayscale(.35); }
+
+  /* reveal sparkle */
+  .tile.revealed::after {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:3;
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.55), transparent 60%);
+    animation:sparkleFade .6s ease-out forwards;
+  }
+  @keyframes sparkleFade { from { opacity:1; } to { opacity:0; } }
 
   .controls { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
   .btn {
@@ -255,32 +202,19 @@
   .btn:disabled { opacity:.4; pointer-events:none; }
   .btn.green { background:linear-gradient(#2e7d32,#1b4f1b); box-shadow:0 5px 0 #143a14; }
   .btn.gold { background:linear-gradient(#b8860b,#7a5503); box-shadow:0 5px 0 #4d3500; }
+  .btn.blue { background:linear-gradient(#1f6fb3,#144a78); box-shadow:0 5px 0 #0c2e4a; }
 
   .share-box {
-    margin-top:16px;
-    padding:12px;
-    background:#071d14;
-    border:2px dashed #f5d742;
-    border-radius:16px;
-    display:none;
-    flex-direction:column;
-    gap:8px;
+    margin-top:16px; padding:12px; background:#071d14;
+    border:2px dashed #f5d742; border-radius:16px;
+    display:none; flex-direction:column; gap:8px;
   }
   .share-box.visible { display:flex; }
-  .share-row {
-    display:flex;
-    gap:8px;
-    align-items:center;
-  }
+  .share-row { display:flex; gap:8px; align-items:center; }
   .share-input {
-    flex:1;
-    background:#0d2b1e;
-    color:#fef9e7;
-    border:1px solid #f5d742;
-    border-radius:10px;
-    padding:9px 12px;
-    font-size:.9rem;
-    outline:none;
+    flex:1; background:#0d2b1e; color:#fef9e7;
+    border:1px solid #f5d742; border-radius:10px;
+    padding:9px 12px; font-size:.9rem; outline:none;
   }
 
   .timer {
@@ -293,15 +227,12 @@
 </head>
 <body>
 
-<!-- CANVAS SNOW OVERLAY -->
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<!-- RIGHT-SIDE SANTA & REINDEER BAR -->
 <aside class="side-santa-track" id="sideSantaTrack" aria-label="Santa and reindeer scroll bar">
   <div class="side-santa-rail"></div>
   <svg class="side-santa-rig" id="sideSantaRig" viewBox="0 0 44 156" xmlns="http://www.w3.org/2000/svg">
     <path d="M18 106 Q15 72 19 42 M26 106 Q29 72 25 42" stroke="#f5d742" stroke-width="1.2" fill="none"/>
-
     <g transform="translate(0, 2)">
       <path d="M18 12 L13 5 M15 8 L11 8 M26 12 L31 5 M29 8 L33 8" stroke="#d2a679" stroke-width="1.5" stroke-linecap="round" fill="none"/>
       <path d="M17 22 L14 31 M27 22 L30 31 M18 33 L15 41 M26 33 L29 41" stroke="#6e421d" stroke-width="2" stroke-linecap="round"/>
@@ -310,7 +241,6 @@
       <circle cx="22" cy="10" r="2.3" fill="#ff1e1e"/>
       <circle cx="22" cy="10" r="4.2" fill="#ff1e1e" opacity=".35"/>
     </g>
-
     <g transform="translate(0, 48)">
       <path d="M18 12 L13 5 M15 8 L11 8 M26 12 L31 5 M29 8 L33 8" stroke="#d2a679" stroke-width="1.5" stroke-linecap="round" fill="none"/>
       <path d="M17 22 L14 31 M27 22 L30 31 M18 33 L15 41 M26 33 L29 41" stroke="#6e421d" stroke-width="2" stroke-linecap="round"/>
@@ -318,7 +248,6 @@
       <circle cx="22" cy="15" r="4.5" fill="#9c6633"/>
       <circle cx="22" cy="10.5" r="1.7" fill="#3b220c"/>
     </g>
-
     <g transform="translate(0, 96)">
       <path d="M10 12 Q7 29 10 50 Q11 55 15 54 M34 12 Q37 29 34 50 Q33 55 29 54" stroke="#f5d742" stroke-width="2.4" stroke-linecap="round" fill="none"/>
       <rect x="11" y="12" width="22" height="36" rx="8" fill="#c41e1e" stroke="#f5d742" stroke-width="1.6"/>
@@ -347,7 +276,6 @@
 
 <div class="wrap">
 
-  <!-- PICTURE PANEL -->
   <section class="panel" id="picturePanel">
     <h2>
       <span>🖼️ Picture</span>
@@ -388,13 +316,20 @@
         </div>
       </div>
 
+      <div class="countdown-days" id="countdownDays">🎄 16 days until the full picture</div>
+
       <div class="grid" id="grid"></div>
       <div class="clue-banner" id="clueBanner"></div>
 
       <div class="controls">
         <button class="btn green" id="revealTileBtn" disabled>🎁 Reveal random tile today</button>
         <button class="btn gold" id="copyLinkBtn">🔗 Copy share link</button>
+        <button class="btn blue" id="shakeBtn">🔔 Shake the gift</button>
         <button class="btn" id="uploadAgainBtn">📤 New picture (U1)</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn green" id="saveBtn" style="display:none;">💾 Save revealed picture</button>
       </div>
 
       <div class="share-box" id="shareBox">
@@ -414,7 +349,6 @@
     </div>
   </section>
 
-  <!-- TIMER PANEL -->
   <section class="panel" id="timerPanel">
     <h2>⏳ Time till next reveal</h2>
     <div class="timer" id="timer">--:--:--</div>
@@ -425,8 +359,8 @@
 
 <script>
 (() => {
-  const STORE_PREFIX = 'santa_tiles_v5_';
-  const MAX_URL_LEN = 120000;
+  const STORE_PREFIX = 'santa_tiles_v6_';
+  const MAX_URL_LEN = 30000;
 
   let gridSize      = 4;
   let puzzleId      = 'default';
@@ -443,17 +377,20 @@
   const gridSizeSelect=$('gridSizeSelect'), clueInput=$('clueInput'), clueBanner=$('clueBanner');
   const emptyState=$('emptyState'), gridWrap=$('gridWrap'), grid=$('grid');
   const progressText=$('progressText'), progressPct=$('progressPct'), progressFill=$('progressFill');
+  const countdownDays=$('countdownDays');
   const fileInput=$('fileInput'), uploadControls=$('uploadControls');
   const revealTileBtn=$('revealTileBtn'), uploadAgainBtn=$('uploadAgainBtn');
   const copyLinkBtn=$('copyLinkBtn'), shareBox=$('shareBox'), shareInput=$('shareInput'), copyNowBtn=$('copyNowBtn');
   const navCopyLink=$('navCopyLink');
   const tileNote=$('tileNote'), timerEl=$('timer'), timerNote=$('timerNote');
   const sideTrack=$('sideSantaTrack'), sideRig=$('sideSantaRig'), snowCanvas=$('snowCanvas');
+  const shakeBtn=$('shakeBtn'), saveBtn=$('saveBtn');
 
   // ============ CANVAS SNOWFALL ============
   const snowCtx = snowCanvas.getContext('2d');
   let snowW = 0, snowH = 0;
   const flakes = [];
+  const bursts = []; // temporary click-spawned flakes
 
   function resizeSnow() {
     snowW = snowCanvas.width = window.innerWidth;
@@ -474,6 +411,28 @@
     });
   }
 
+  // click-to-sprinkle
+  function spawnBurst(x, y) {
+    if (!snowEnabled) return;
+    for (let i = 0; i < 14; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.5 + Math.random() * 2.2;
+      bursts.push({
+        x, y,
+        r: 1.5 + Math.random() * 2.5,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.6,
+        life: 1,
+        alpha: 0.85
+      });
+    }
+  }
+  window.addEventListener('pointerdown', e => {
+    // don't burst when interacting with the santa rig (already used for drag)
+    if (sideRig.contains(e.target)) return;
+    spawnBurst(e.clientX, e.clientY);
+  }, { passive: true });
+
   function animateSnow() {
     snowCtx.clearRect(0, 0, snowW, snowH);
     if (snowEnabled) {
@@ -481,18 +440,27 @@
         f.phase += 0.018;
         f.y += f.vy;
         f.x += f.vx + Math.sin(f.phase) * 0.35;
-        if (f.y > snowH + 8) {
-          f.y = -8;
-          f.x = Math.random() * snowW;
-        }
+        if (f.y > snowH + 8) { f.y = -8; f.x = Math.random() * snowW; }
         if (f.x > snowW + 8) f.x = -8;
         if (f.x < -8) f.x = snowW + 8;
-
         snowCtx.beginPath();
         snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        snowCtx.fillStyle = `rgba(255,255,255,${f.alpha})`;
         snowCtx.fill();
       }
+    }
+    // bursts always render (they fade out fast)
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy;
+      b.vy += 0.04;
+      b.life -= 0.018;
+      b.alpha = Math.max(0, b.life * 0.85);
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      snowCtx.beginPath();
+      snowCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255,255,255,${b.alpha})`;
+      snowCtx.fill();
     }
     requestAnimationFrame(animateSnow);
   }
@@ -503,29 +471,45 @@
     snowBtn.textContent = snowEnabled ? '❄️ Snow: ON' : '❄️ Snow: OFF';
   });
 
-  // ============ GENTLE HOLIDAY CHIME ============
+  // ============ CHIMES (reused AudioContext) ============
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    return audioCtx;
+  }
+  function playNotes(notes, type = 'sine') {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      const start = ctx.currentTime + idx * 0.11;
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.36);
+    });
+  }
   function playChime(complete = false){
-    if(!soundEnabled) return;
-    try{
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if(!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const notes = complete ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
-      notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        const start = ctx.currentTime + idx * 0.11;
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.36);
-      });
-    }catch(e){}
+    if (complete) {
+      // Jingle Bells snippet: E E E, E E E, E G C D E
+      playNotes([659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25]);
+    } else {
+      // little ascending arpeggio
+      playNotes([587.33, 880, 1046.5]);
+    }
+  }
+  function playShakeJingle() {
+    playNotes([783.99, 659.25, 587.33, 523.25], 'triangle');
   }
 
   soundBtn.addEventListener('click', () => {
@@ -541,48 +525,37 @@
   function getMaxRigY() {
     return Math.max(0, sideTrack.clientHeight - RIG_HEIGHT);
   }
-
   function syncRigToScroll() {
     if (isDraggingSanta) return;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
     sideRig.style.transform = `translateY(${pct * getMaxRigY()}px)`;
   }
-
   sideRig.addEventListener('pointerdown', e => {
     isDraggingSanta = true;
     sideRig.setPointerCapture(e.pointerId);
     const rect = sideRig.getBoundingClientRect();
     dragOffsetY = e.clientY - rect.top;
   });
-
   sideRig.addEventListener('pointermove', e => {
     if (!isDraggingSanta) return;
     const trackRect = sideTrack.getBoundingClientRect();
     let newY = e.clientY - trackRect.top - dragOffsetY;
     newY = Math.max(0, Math.min(getMaxRigY(), newY));
     sideRig.style.transform = `translateY(${newY}px)`;
-
     const maxRigY = getMaxRigY();
     const pct = maxRigY > 0 ? newY / maxRigY : 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll > 0) {
-      window.scrollTo({ top: pct * maxScroll, behavior: 'auto' });
-    }
+    if (maxScroll > 0) window.scrollTo({ top: pct * maxScroll, behavior: 'auto' });
   });
-
   const stopDragging = e => {
     if (!isDraggingSanta) return;
     isDraggingSanta = false;
-    if (e && sideRig.hasPointerCapture(e.pointerId)) {
-      sideRig.releasePointerCapture(e.pointerId);
-    }
+    if (e && sideRig.hasPointerCapture(e.pointerId)) sideRig.releasePointerCapture(e.pointerId);
     syncRigToScroll();
   };
-
   sideRig.addEventListener('pointerup', stopDragging);
   sideRig.addEventListener('pointercancel', stopDragging);
-
   sideTrack.addEventListener('pointerdown', e => {
     if (e.target === sideRig || sideRig.contains(e.target)) return;
     const trackRect = sideTrack.getBoundingClientRect();
@@ -592,48 +565,31 @@
     const maxRigY = getMaxRigY();
     const pct = maxRigY > 0 ? newY / maxRigY : 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll > 0) {
-      window.scrollTo({ top: pct * maxScroll, behavior: 'smooth' });
-    }
+    if (maxScroll > 0) window.scrollTo({ top: pct * maxScroll, behavior: 'smooth' });
   });
-
   window.addEventListener('scroll', syncRigToScroll, { passive: true });
   window.addEventListener('resize', syncRigToScroll);
 
   // ============ helpers ============
   const dayStr = (d=new Date()) =>
     `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-
   const nextMidnightTs = () => {
-    const d = new Date();
-    d.setDate(d.getDate()+1);
-    d.setHours(0,0,0,0);
-    return d.getTime();
+    const d = new Date(); d.setDate(d.getDate()+1);
+    d.setHours(0,0,0,0); return d.getTime();
   };
-
   function fmt(ms){
     if (ms<=0) return '00:00:00';
     const s=Math.floor(ms/1000), h=Math.floor(s/3600),
           m=Math.floor(s%3600/60), sec=s%60;
     return [h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');
   }
-
   function hashString(str){
     let h = 2166136261;
-    for(let i=0;i<str.length;i++){
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
+    for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0).toString(36);
   }
-
-  function storageKey(id){
-    return STORE_PREFIX + id;
-  }
-
-  function totalTiles(){
-    return gridSize * gridSize;
-  }
+  function storageKey(id){ return STORE_PREFIX + id; }
+  function totalTiles(){ return gridSize * gridSize; }
 
   function renderClue(){
     const trimmed = (clueText || '').trim();
@@ -653,6 +609,15 @@
     progressText.textContent = `${revCount} / ${count} tiles revealed`;
     progressPct.textContent = `${pct}%`;
     progressFill.style.width = `${pct}%`;
+
+    const remaining = count - revCount;
+    if (remaining === 0) {
+      countdownDays.textContent = '🎉 Full picture revealed!';
+    } else if (remaining === 1) {
+      countdownDays.textContent = '🎁 Just 1 more day to go!';
+    } else {
+      countdownDays.textContent = `🎄 ${remaining} days until the full picture`;
+    }
   }
 
   // ============ SHARE LINK HELPERS ============
@@ -663,7 +628,6 @@
     for(let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-
   function decodePayload(token){
     try{
       let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
@@ -678,24 +642,19 @@
         const validSize = (parsedSize >= 1 && parsedSize <= 6) ? parsedSize : 4;
         return {
           id: typeof parsed.id === 'string' && parsed.id ? parsed.id : hashString(parsed.img.slice(0, 200)),
-          img: parsed.img,
-          g: validSize,
+          img: parsed.img, g: validSize,
           note: typeof parsed.note === 'string' ? parsed.note.slice(0, 120) : ''
         };
       }
       return null;
-    }catch(e){
-      return null;
-    }
+    }catch(e){ return null; }
   }
-
   function buildShareUrl(){
     if(!imageData) return '';
     const encoded = encodePayload(puzzleId, imageData, gridSize, clueText);
     const base = window.location.href.split('#')[0];
     return `${base}#p=${encoded}`;
   }
-
   async function copyShareLink(){
     if(!imageData) return;
     const url = buildShareUrl();
@@ -715,7 +674,6 @@
       tileNote.textContent = 'Link ready below — copy it and send it to another person.';
     }
   }
-
   clueInput.addEventListener('input', () => {
     clueText = clueInput.value.slice(0, 120);
     renderClue();
@@ -728,12 +686,9 @@
       }
     }
   });
-
   copyLinkBtn.addEventListener('click', copyShareLink);
   navCopyLink.addEventListener('click', e => {
-    e.preventDefault();
-    sidenav.classList.remove('open');
-    copyShareLink();
+    e.preventDefault(); sidenav.classList.remove('open'); copyShareLink();
   });
   copyNowBtn.addEventListener('click', async () => {
     if(!shareInput.value || shareInput.value.startsWith('Even after compression')) return;
@@ -741,10 +696,7 @@
       await navigator.clipboard.writeText(shareInput.value);
       copyNowBtn.textContent = 'Copied!';
       setTimeout(() => { copyNowBtn.textContent = 'Copy'; }, 1500);
-    }catch(e){
-      shareInput.select();
-      document.execCommand('copy');
-    }
+    }catch(e){ shareInput.select(); document.execCommand('copy'); }
   });
 
   function compressImage(file, maxSide = 640, quality = 0.65){
@@ -755,17 +707,11 @@
         img.onload = () => {
           let { width, height } = img;
           if(width > maxSide || height > maxSide){
-            if(width > height){
-              height = Math.round((height * maxSide) / width);
-              width = maxSide;
-            } else {
-              width = Math.round((width * maxSide) / height);
-              height = maxSide;
-            }
+            if(width > height){ height = Math.round((height * maxSide) / width); width = maxSide; }
+            else { width = Math.round((width * maxSide) / height); height = maxSide; }
           }
           const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
+          canvas.width = width; canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
           resolve(canvas.toDataURL('image/jpeg', quality));
@@ -777,21 +723,19 @@
       reader.readAsDataURL(file);
     });
   }
-
   async function fitImageToUrl(file){
     const attempts = [
       { maxSide: 640, quality: 0.65 },
       { maxSide: 480, quality: 0.55 },
-      { maxSide: 360, quality: 0.45 }
+      { maxSide: 360, quality: 0.45 },
+      { maxSide: 300, quality: 0.4 }
     ];
     for(const step of attempts){
       const candidate = await compressImage(file, step.maxSide, step.quality);
       const testUrl = `${window.location.href.split('#')[0]}#p=${encodePayload('test', candidate, gridSize, clueText)}`;
-      if(testUrl.length <= MAX_URL_LEN){
-        return candidate;
-      }
+      if(testUrl.length <= MAX_URL_LEN) return candidate;
     }
-    return compressImage(file, 320, 0.4);
+    return compressImage(file, 280, 0.35);
   }
 
   // ============ persistence ============
@@ -801,7 +745,6 @@
       puzzleId, gridSize, imageData, clueText, revealed, lastRevealDay, nextMidnight
     }));
   }
-
   function load(){
     const hash = window.location.hash || '';
     if(hash.startsWith('#p=')){
@@ -833,15 +776,16 @@
         return true;
       }
     }
-
     try{
       const keys = Object.keys(localStorage).filter(k => k.startsWith(STORE_PREFIX));
       if(keys.length === 0) return false;
-      const raw = localStorage.getItem(keys[keys.length - 1]);
+      // pick the key with the newest timestamp if any, else last key
+      let chosen = keys[keys.length - 1];
+      const raw = localStorage.getItem(chosen);
       if(!raw) return false;
       const d = JSON.parse(raw);
       if(!d.imageData) return false;
-      puzzleId      = d.puzzleId || keys[keys.length - 1].slice(STORE_PREFIX.length);
+      puzzleId      = d.puzzleId || chosen.slice(STORE_PREFIX.length);
       gridSize      = (Number(d.gridSize) >= 1 && Number(d.gridSize) <= 6) ? Number(d.gridSize) : 4;
       clueText      = typeof d.clueText === 'string' ? d.clueText : '';
       gridSizeSelect.value = String(gridSize);
@@ -852,26 +796,22 @@
       lastRevealDay = d.lastRevealDay || null;
       nextMidnight  = d.nextMidnight || null;
       return true;
-    }catch(e){
-      return false;
-    }
+    }catch(e){ return false; }
   }
 
-  // ============ grid build (zero-flash) ============
+  // ============ grid build (zero-flash, background slicing) ============
   function applyImageToTile(tile, idx){
-    const img = tile.querySelector('img');
-    if(!img || !imageData) return;
-    if(img.src !== imageData){
-      img.src = imageData;
-    }
+    if(!imageData) return;
+    tile.style.backgroundImage = `url("${imageData}")`;
+    tile.style.backgroundRepeat = 'no-repeat';
     if(gridSize <= 1){
-      img.style.transform = 'scale(1)';
-      img.style.transformOrigin = '50% 50%';
+      tile.style.backgroundSize = '100% 100%';
+      tile.style.backgroundPosition = 'center';
       return;
     }
     const r = Math.floor(idx / gridSize), c = idx % gridSize;
-    img.style.transform = 'scale(' + gridSize + ')';
-    img.style.transformOrigin = `${c * 100 / (gridSize - 1)}% ${r * 100 / (gridSize - 1)}%`;
+    tile.style.backgroundSize = `${gridSize * 100}% ${gridSize * 100}%`;
+    tile.style.backgroundPosition = `${(c / (gridSize - 1)) * 100}% ${(r / (gridSize - 1)) * 100}%`;
   }
 
   function buildGrid(){
@@ -883,32 +823,31 @@
       const tile = document.createElement('div');
       tile.className = 'tile';
       tile.dataset.idx = i;
-
-      const isRev = !!revealed[i];
-      if(isRev) tile.classList.add('revealed');
-
-      const img = document.createElement('img');
-      img.alt = '';
-      tile.appendChild(img);
-
+      tile.setAttribute('role', 'button');
+      tile.setAttribute('tabindex', '0');
+      tile.setAttribute('aria-label', `Tile ${i + 1}`);
+      if(revealed[i]) tile.classList.add('revealed');
       const cover = document.createElement('div');
       cover.className = 'cover';
       cover.textContent = '🎁';
       tile.appendChild(cover);
-
-      if(isRev){
-        applyImageToTile(tile, i);
-      }
-
+      if(revealed[i]) applyImageToTile(tile, i);
       tile.addEventListener('click', () => onTileClick(i));
+      tile.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); onTileClick(i); }
+      });
       grid.appendChild(tile);
     }
   }
 
-  // ============ grid size change ============
+  // ============ grid size change (with confirmation) ============
   gridSizeSelect.addEventListener('change', () => {
     const newSize = Number(gridSizeSelect.value);
     if(newSize === gridSize) return;
+    if(imageData && revealed.some(Boolean)){
+      const ok = confirm('Changing the grid size will restart all revealed progress for this picture. Continue?');
+      if(!ok){ gridSizeSelect.value = String(gridSize); return; }
+    }
     gridSize = newSize;
     if(imageData){
       revealed = new Array(totalTiles()).fill(false);
@@ -927,9 +866,7 @@
   });
 
   // ============ reveal logic ============
-  function canRevealToday(){
-    return lastRevealDay !== dayStr();
-  }
+  function canRevealToday(){ return lastRevealDay !== dayStr(); }
 
   function onTileClick(i){
     if(!imageData) return;
@@ -951,9 +888,12 @@
 
     const allDone = revealed.every(Boolean);
     playChime(allDone);
-    tileNote.textContent = allDone
-      ? 'Full picture revealed! Merry Christmas! 🎄'
-      : 'Tile revealed! Next reveal at midnight.';
+    if(allDone){
+      tileNote.textContent = 'Full picture revealed! Merry Christmas! 🎄';
+      saveBtn.style.display = 'inline-flex';
+    } else {
+      tileNote.textContent = 'Tile revealed! Next reveal at midnight.';
+    }
   }
 
   revealTileBtn.addEventListener('click', () => {
@@ -964,6 +904,35 @@
     }
   });
 
+  // ============ shake the gift ============
+  shakeBtn.addEventListener('click', () => {
+    grid.classList.remove('shake');
+    void grid.offsetWidth; // restart animation
+    grid.classList.add('shake');
+    playShakeJingle();
+    if(snowEnabled){
+      const r = grid.getBoundingClientRect();
+      for(let k = 0; k < 3; k++){
+        setTimeout(() => spawnBurst(
+          r.left + Math.random() * r.width,
+          r.top + Math.random() * r.height
+        ), k * 90);
+      }
+    }
+  });
+
+  // ============ save revealed picture ============
+  saveBtn.addEventListener('click', () => {
+    if(!imageData) return;
+    const a = document.createElement('a');
+    a.href = imageData;
+    a.download = 'secret-santa-revealed.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    tileNote.textContent = 'Picture saved! 🎄';
+  });
+
   // ============ UI refresh ============
   function refreshUI(){
     renderClue();
@@ -971,16 +940,16 @@
     emptyState.style.display = hasImg ? 'none' : 'block';
     gridWrap.style.display   = hasImg ? 'block' : 'none';
     uploadControls.style.display = hasImg ? 'none' : 'flex';
-    if(!hasImg){
-      shareBox.classList.remove('visible');
-      return;
-    }
+    if(!hasImg){ shareBox.classList.remove('visible'); return; }
 
     if(grid.children.length !== totalTiles()) buildGrid();
     renderProgress();
 
     const canDo = canRevealToday() && revealed.some(r => !r);
     revealTileBtn.disabled = !canDo;
+
+    const allDone = revealed.length > 0 && revealed.every(Boolean);
+    saveBtn.style.display = allDone ? 'inline-flex' : 'none';
 
     if(nextMidnight && Date.now() < nextMidnight){
       timerEl.textContent = fmt(nextMidnight - Date.now());
@@ -996,7 +965,7 @@
     Array.from(grid.children).forEach((t, i) => {
       if(!revealed[i]) t.classList.toggle('locked', !canRevealToday());
     });
-    syncRigToScroll();
+    // syncRigToScroll removed from here — bound to scroll/resize instead
   }
 
   // ============ upload ============
@@ -1011,6 +980,7 @@
       lastRevealDay = null;
       nextMidnight  = null;
       grid.innerHTML = '';
+      saveBtn.style.display = 'none';
       save();
       buildGrid();
       refreshUI();
@@ -1029,7 +999,6 @@
       tileNote.textContent = 'Could not process that image — please try another one.';
     }
   });
-
   uploadAgainBtn.addEventListener('click', () => fileInput.click());
 
   // ============ reset ============
@@ -1047,11 +1016,11 @@
     nextMidnight  = null;
     grid.innerHTML = '';
     shareBox.classList.remove('visible');
+    saveBtn.style.display = 'none';
     refreshUI();
   }
   $('navReset').addEventListener('click', e => {
-    e.preventDefault();
-    sidenav.classList.remove('open');
+    e.preventDefault(); sidenav.classList.remove('open');
     if(confirm('Reset everything?')) resetAll();
   });
 
@@ -1059,15 +1028,12 @@
   burger.addEventListener('click', () => sidenav.classList.toggle('open'));
   sidenav.querySelectorAll('a[data-target]').forEach(a => {
     a.addEventListener('click', e => {
-      e.preventDefault();
-      sidenav.classList.remove('open');
+      e.preventDefault(); sidenav.classList.remove('open');
       document.getElementById(a.dataset.target).scrollIntoView({ behavior: 'smooth' });
     });
   });
   $('navUpload').addEventListener('click', e => {
-    e.preventDefault();
-    sidenav.classList.remove('open');
-    fileInput.click();
+    e.preventDefault(); sidenav.classList.remove('open'); fileInput.click();
   });
 
   // ============ timers ============
