@@ -344,7 +344,7 @@
     </div>
 
     <div class="controls" id="uploadControls">
-      <label class="btn" for="fileInput">📤 Upload picture (U1)</label>
+      <button type="button" class="btn" id="initialUploadBtn">📤 Upload picture (U1)</button>
       <input type="file" id="fileInput" accept="image/*" style="display:none">
     </div>
   </section>
@@ -380,13 +380,19 @@
   const emptyState=$('emptyState'), gridWrap=$('gridWrap'), grid=$('grid');
   const progressText=$('progressText'), progressPct=$('progressPct'), progressFill=$('progressFill');
   const countdownDays=$('countdownDays');
-  const fileInput=$('fileInput'), uploadControls=$('uploadControls');
+  const fileInput=$('fileInput'), initialUploadBtn=$('initialUploadBtn'), uploadControls=$('uploadControls');
   const revealTileBtn=$('revealTileBtn'), uploadAgainBtn=$('uploadAgainBtn'), navUpload=$('navUpload');
   const copyLinkBtn=$('copyLinkBtn'), shareBox=$('shareBox'), shareInput=$('shareInput'), copyNowBtn=$('copyNowBtn');
   const navCopyLink=$('navCopyLink');
   const tileNote=$('tileNote'), timerEl=$('timer'), timerNote=$('timerNote');
   const sideTrack=$('sideSantaTrack'), sideRig=$('sideSantaRig'), snowCanvas=$('snowCanvas');
   const shakeBtn=$('shakeBtn'), saveBtn=$('saveBtn');
+
+  function triggerFilePicker() {
+    if (isSharedView) return;
+    fileInput.value = '';
+    fileInput.click();
+  }
 
   function applyRecipientLockdown() {
     sizePickerRow.style.display = isSharedView ? 'none' : 'flex';
@@ -1017,7 +1023,7 @@
   // ============ upload ============
   fileInput.addEventListener('change', async e => {
     if(isSharedView){ fileInput.value = ''; return; }
-    const f = e.target.files[0];
+    const f = e.target.files && e.target.files[0];
     if(!f) return;
     try{
       const compressed = await fitImageToUrl(f);
@@ -1046,9 +1052,8 @@
       tileNote.textContent = 'Could not process that image — please try another one.';
     }
   });
-  uploadAgainBtn.addEventListener('click', () => {
-    if(!isSharedView) fileInput.click();
-  });
+  initialUploadBtn.addEventListener('click', triggerFilePicker);
+  uploadAgainBtn.addEventListener('click', triggerFilePicker);
 
   // ============ reset ============
   function resetAll(){
@@ -1083,8 +1088,7 @@
     });
   });
   navUpload.addEventListener('click', e => {
-    e.preventDefault(); sidenav.classList.remove('open');
-    if(!isSharedView) fileInput.click();
+    e.preventDefault(); sidenav.classList.remove('open'); triggerFilePicker();
   });
 
   // ============ timers ============
